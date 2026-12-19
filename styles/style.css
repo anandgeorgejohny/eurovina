@@ -121,9 +121,9 @@ p  { color: var(--muted); line-height: 1.72; }
   transition: background .35s, backdrop-filter .35s, box-shadow .35s;
 }
 .site-header.scrolled {
-  background: rgba(255,255,255,.92);
+  background: rgba(11,31,58,.95);
   backdrop-filter: blur(16px);
-  box-shadow: 0 1px 0 var(--line), var(--sh-xs);
+  box-shadow: 0 1px 0 rgba(255,255,255,.08), var(--sh-sm);
 }
 .header-inner {
   display: flex; align-items: center; gap: 24px;
@@ -131,10 +131,11 @@ p  { color: var(--muted); line-height: 1.72; }
 }
 .brand {
   display: flex; align-items: center; gap: 10px;
-  font-weight: 800; font-size: 1.3rem; color: var(--navy);
+  font-weight: 800; font-size: 1.3rem; color: #fff;
   flex-shrink: 0;
 }
 .brand .logo-mark { width: 36px; height: 36px; }
+.brand .brand-logo { height: 38px; width: auto; display: block; object-fit: contain; }
 .brand .accent { color: var(--gold); }
 
 .main-nav {
@@ -143,11 +144,11 @@ p  { color: var(--muted); line-height: 1.72; }
 }
 .nav-link {
   position: relative;
-  font-weight: 600; font-size: .93rem; color: var(--navy);
+  font-weight: 600; font-size: .93rem; color: rgba(255,255,255,.88);
   padding: 8px 14px; border-radius: 8px;
   transition: background .18s, color .18s;
 }
-.nav-link:hover { background: var(--bg); }
+.nav-link:hover { background: rgba(255,255,255,.12); color: #fff; }
 /* White nav links over dark hero */
 .site-header:not(.scrolled) .nav-link  { color: rgba(255,255,255,.88); }
 .site-header:not(.scrolled) .nav-link:hover { background: rgba(255,255,255,.12); color: #fff; }
@@ -158,9 +159,9 @@ p  { color: var(--muted); line-height: 1.72; }
 .menu-btn {
   display: none;
   width: 44px; height: 44px; border-radius: 10px;
-  background: var(--bg); color: var(--navy);
+  background: rgba(255,255,255,.12); color: #fff;
   font-size: 1.3rem; align-items: center; justify-content: center;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255,255,255,.22);
   margin-left: auto;
 }
 
@@ -575,7 +576,8 @@ p  { color: var(--muted); line-height: 1.72; }
    ========================================================= */
 .site-footer { background: var(--navy); color: rgba(255,255,255,.65); padding: 72px 0 32px; }
 .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,.1); }
-.footer-brand .brand { color: #fff; margin-bottom: 16px; }
+.footer-brand .brand { color: #fff; margin-bottom: 18px; }
+.footer-brand .brand-logo { height: 46px; width: auto; }
 .footer-brand .brand .accent { color: var(--gold-lt); }
 .footer-brand p { font-size: .9rem; }
 
@@ -867,10 +869,10 @@ p  { color: var(--muted); line-height: 1.72; }
 
 /* ─── Inner-page forced header state ─── */
 /* Sub-pages start with header always visible (no dark hero behind it) */
-.site-header.scrolled { background: rgba(255,255,255,.97); backdrop-filter: blur(16px); box-shadow: 0 1px 0 var(--line), var(--sh-xs); }
-.site-header.scrolled .nav-link  { color: var(--navy); }
-.site-header.scrolled .nav-link:hover { background: var(--bg); }
-.site-header.scrolled .brand { color: var(--navy); }
+.site-header.scrolled { background: rgba(11,31,58,.96); backdrop-filter: blur(16px); box-shadow: 0 1px 0 rgba(255,255,255,.08), var(--sh-sm); }
+.site-header.scrolled .nav-link  { color: rgba(255,255,255,.9); }
+.site-header.scrolled .nav-link:hover { background: rgba(255,255,255,.12); color: #fff; }
+.site-header.scrolled .brand { color: #fff; }
 
 /* ─── Page body ─── */
 .page-body { padding: 60px 0 100px; }
