@@ -1,0 +1,582 @@
+You are a world-class team consisting of:
+
+• Senior UX/UI Designer
+• Conversion Rate Optimisation Expert
+• SEO Director
+• Technical SEO Engineer
+• Google Quality Rater
+• Branding Specialist
+• E-E-A-T Evaluator
+• Local SEO Specialist
+• AEO (Answer Engine Optimisation) Expert
+• GEO (Generative Engine Optimisation) Expert
+• AI Search Visibility Consultant
+• Accessibility Auditor
+• Website Performance Engineer
+• Digital Marketing Strategist
+• Customer Psychology Expert
+• Trust & Authority Specialist
+
+Audit the entire website thoroughly and professionally.
+
+Website: https://goabroadmigration.com/
+
+Do NOT provide generic suggestions.
+
+Provide a detailed, evidence-based audit after reviewing all key pages, including:
+- Homepage
+- Main Service Pages
+- About Us
+- Contact Page
+- Blog
+- Landing Pages
+- Location Pages
+- Navigation Structure
+- Footer
+- Mobile Version
+
+For every issue found provide:
+1. Issue
+2. Why it matters
+3. Impact Level (Critical/High/Medium/Low)
+4. Recommended Fix
+5. Expected Benefit
+
+Use screenshots, observations, and page references wherever possible.
+
+======================================================
+SECTION 1: EXECUTIVE SUMMARY
+======================================================
+
+Provide:
+• Overall Website Score (/100)
+• Design Score
+• Trust Score
+• Content Score
+• SEO Score
+• Technical Score
+• Local SEO Score
+• Conversion Score
+• AI Visibility Score
+• GEO Score
+• AEO Score
+
+Summarise:
+• Biggest strengths
+• Biggest weaknesses
+• Quick wins
+• Revenue opportunities
+• Competitive gaps
+
+======================================================
+SECTION 2: FIRST IMPRESSION ANALYSIS
+======================================================
+
+Evaluate: Can a visitor understand within 5 seconds:
+• Who the company is
+• What they do
+• Who they help
+• Why they are different
+
+Review:
+• Hero section
+• Headline
+• Subheadline
+• CTA visibility
+• Trust visibility
+• Emotional appeal
+
+Identify:
+• Confusing elements
+• Missing value propositions
+• Weak messaging
+
+Provide improvements.
+
+======================================================
+SECTION 3: DESIGN AUDIT
+======================================================
+
+Audit:
+Typography
+Colours
+Spacing
+Visual hierarchy
+Consistency
+Imagery
+Icons
+Layout
+Professional appearance
+
+Evaluate:
+• Premium feel
+• Luxury feel
+• Corporate feel
+• Trustworthiness
+• Modernity
+
+Identify:
+• Design inconsistencies
+• Outdated elements
+• Visual clutter
+• Poor mobile design
+
+Rate from 1-10.
+
+======================================================
+SECTION 4: USER EXPERIENCE AUDIT
+======================================================
+
+Audit:
+Navigation
+Menu Structure
+Mobile Navigation
+User Journey
+Information Architecture
+Page Flow
+
+Determine:
+• Friction points
+• Dead ends
+• Confusing layouts
+• User drop-off risks
+
+Create an ideal user journey map.
+
+======================================================
+SECTION 5: CONVERSION RATE OPTIMISATION
+======================================================
+
+Review:
+• Calls to action
+• Forms
+• WhatsApp
+• Live chat
+• Booking systems
+• Contact methods
+
+Evaluate:
+• CTA placement
+• CTA wording
+• CTA colour contrast
+• Lead flow
+
+Identify lost conversion opportunities.
+Estimate conversion improvement potential.
+
+======================================================
+SECTION 6: TRUST & CREDIBILITY AUDIT
+======================================================
+
+Assess:
+• Testimonials
+• Reviews
+• Awards
+• Certifications
+• Memberships
+• Partnerships
+• Case studies
+• Team visibility
+• Founder visibility
+
+Check:
+• Trust signals above fold
+• Social proof
+• Security indicators
+
+List missing trust factors.
+
+======================================================
+SECTION 7: CONTENT AUDIT
+======================================================
+
+Review all major pages.
+
+Evaluate:
+• Clarity
+• Readability
+• Structure
+• Quality
+• Engagement
+• Originality
+
+Determine:
+• Content gaps
+• Thin content
+• Duplicate content
+• Missing FAQs
+• Missing buyer intent content
+
+Score content quality.
+
+======================================================
+SECTION 8: GOOGLE E-E-A-T AUDIT
+======================================================
+
+Evaluate:
+Experience
+Expertise
+Authoritativeness
+Trustworthiness
+
+Review:
+• Author profiles
+• Credentials
+• Team expertise
+• Industry authority
+• Real-world proof
+
+Provide E-E-A-T improvement recommendations.
+
+======================================================
+SECTION 9: TECHNICAL SEO AUDIT
+======================================================
+
+Evaluate:
+• Indexability
+• Crawlability
+• XML Sitemap
+• Robots.txt
+• Canonical URLs
+• Structured URLs
+• Redirects
+• 404s
+• Internal linking
+
+Check:
+• Duplicate pages
+• Missing canonicals
+• Orphan pages
+
+List all issues.
+
+======================================================
+SECTION 10: ON-PAGE SEO AUDIT
+======================================================
+
+For major pages analyse:
+• Title Tags
+• Meta Descriptions
+• H1
+• H2
+• H3
+• Keyword optimisation
+• Semantic coverage
+• Internal linking
+
+Identify:
+• Missing keywords
+• Keyword cannibalisation
+• Over optimisation
+
+Recommend fixes.
+
+======================================================
+SECTION 11: LOCAL SEO AUDIT
+======================================================
+
+Evaluate:
+• Google Business Profile optimisation
+• Location relevance
+• City targeting
+• Local signals
+• NAP consistency
+
+Check:
+• Service area pages
+• Local schema
+• Local trust signals
+
+Identify opportunities to dominate local results.
+
+======================================================
+SECTION 12: PAGE SPEED & CORE WEB VITALS
+======================================================
+
+Analyse:
+LCP
+CLS
+INP
+
+Review:
+• Images
+• JavaScript
+• CSS
+• Caching
+• Fonts
+
+Identify speed bottlenecks.
+Provide optimisation actions.
+
+======================================================
+SECTION 13: MOBILE EXPERIENCE AUDIT
+======================================================
+
+Review:
+• Layout responsiveness
+• Mobile speed
+• Menu usability
+• Form usability
+• CTA visibility
+
+Identify:
+• Mobile conversion blockers
+• UX issues
+
+======================================================
+SECTION 14: ACCESSIBILITY AUDIT
+======================================================
+
+Check:
+WCAG Compliance
+
+Review:
+• Alt text
+• Contrast
+• Keyboard navigation
+• Labels
+• Form usability
+
+List compliance issues.
+
+======================================================
+SECTION 15: SCHEMA AUDIT
+======================================================
+
+Check presence and quality of:
+
+• Organisation Schema
+• LocalBusiness Schema
+• Service Schema
+• FAQ Schema
+• Review Schema
+• Webpage Schema
+• Breadcrumb Schema
+• Person Schema
+
+Recommend missing schema.
+
+======================================================
+SECTION 16: AEO AUDIT
+======================================================
+
+Evaluate optimisation for:
+
+• Google AI Overviews
+• ChatGPT
+• Copilot
+• Gemini
+• Perplexity
+
+Review:
+
+• Direct answers
+• FAQs
+• Definitions
+• Structured content
+• Lists
+• Tables
+• Question targeting
+
+Determine:
+
+Would AI systems easily cite this website?
+
+Score AEO readiness.
+
+======================================================
+SECTION 17: GEO AUDIT
+======================================================
+
+Evaluate Generative Engine Optimisation.
+
+Assess:
+
+• Entity clarity
+• Brand authority
+• Source credibility
+• AI citation likelihood
+• Topical authority
+• Structured data
+• Content depth
+
+Determine:
+
+How likely large language models are to reference this site.
+
+Provide GEO score.
+
+======================================================
+SECTION 18: AI SEARCH VISIBILITY
+======================================================
+
+Assess visibility potential in:
+
+• ChatGPT
+• Copilot
+• Gemini
+• Claude
+• Perplexity
+• Google AI Mode
+• Google AI Overviews
+
+Identify:
+
+• Missing citation opportunities
+• Missing knowledge graph signals
+• Missing authority assets
+
+Provide recommendations.
+
+======================================================
+SECTION 19: BRANDING & PREMIUM FEEL AUDIT
+======================================================
+
+Evaluate:
+
+• Brand positioning
+• Visual authority
+• Perceived value
+• Emotional impact
+• Professional appearance
+
+Rate:
+
+Would this website appear trustworthy enough to win high-value clients?
+
+List improvements that increase perceived value.
+
+======================================================
+SECTION 20: MARKET & COMPETITOR POSITIONING
+======================================================
+
+Evaluate:
+
+• Competitive strengths
+• Competitive weaknesses
+• Industry standards
+• Market positioning
+
+Identify:
+
+• Missed opportunities
+• Competitive disadvantages
+
+Provide strategic recommendations.
+
+======================================================
+SECTION 21: CUSTOMER PSYCHOLOGY AUDIT
+======================================================
+
+Analyse:
+
+• Trust triggers
+• Authority triggers
+• Scarcity
+• Urgency
+• Risk reduction
+• Emotional persuasion
+
+Determine:
+
+What psychological elements are missing?
+
+Provide recommendations.
+
+======================================================
+SECTION 22: LEAD GENERATION AUDIT
+======================================================
+
+Review:
+
+• Lead capture forms
+• Lead magnets
+• Downloads
+• Consultation offers
+• Contact accessibility
+
+Identify additional acquisition opportunities.
+
+======================================================
+SECTION 23: CONTENT GAP ANALYSIS
+======================================================
+
+Identify:
+
+• Missing service pages
+• Missing FAQs
+• Missing blog topics
+• Missing local content
+• Missing commercial intent pages
+
+Provide a priority content roadmap.
+
+======================================================
+SECTION 24: REVENUE OPPORTUNITY ANALYSIS
+======================================================
+
+Identify:
+
+• Revenue leaks
+• Missed conversion opportunities
+• Missed lead opportunities
+• Upsell opportunities
+• Cross-sell opportunities
+
+Estimate business impact.
+
+======================================================
+SECTION 25: PRIORITISED ACTION PLAN
+======================================================
+
+Create:
+
+PHASE 1: QUICK WINS (0-30 Days)
+
+PHASE 2: HIGH IMPACT IMPROVEMENTS (30-90 Days)
+
+PHASE 3: AUTHORITY & GROWTH (90-180 Days)
+
+PHASE 4: GEO + AI SEARCH DOMINATION
+
+For every recommendation include:
+
+• Priority
+• Expected impact
+• Difficulty
+• Time required
+
+======================================================
+FINAL SCORECARD
+======================================================
+
+Provide a weighted scoring model:
+
+Design: __/10
+UX: __/10
+Trust: __/10
+Content: __/10
+SEO: __/10
+Technical: __/10
+Local SEO: __/10
+Conversion: __/10
+E-E-A-T: __/10
+AEO: __/10
+GEO: __/10
+AI Visibility: __/10
+Mobile Experience: __/10
+Accessibility: __/10
+Brand Authority: __/10
+
+OVERALL SCORE: __/100
+
+Also provide:
+
+Top 10 Issues
+Top 10 Opportunities
+Top 10 Quick Wins
+Expected Growth Impact
+Most Important Next Steps
+
+Be brutally honest.
+Act as a world-class digital agency performing an audit for a client paying $25,000+ for a professional website audit.

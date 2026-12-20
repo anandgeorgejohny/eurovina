@@ -1,0 +1,23 @@
++--------------------------------------------------------------------------------------------------+
+|  H1: Canada Express Entry CRS Score Calculator (Updated for 2026 Category Draws)                 |
++--------------------------------------------------------------------------------------------------+
+|  LEFT 7 COLS: INTERACTIVE STEP INPUTS               |  RIGHT 5 COLS: STICKY LIVE SCOREBOARD      |
+|  +-----------------------------------------------+  |  +--------------------------------------+  |
+|  | 1. Marital Status                             |  |  |      YOUR LIVE 2026 CRS SCORE        |  |
+|  | [ Single ]  [ Married / Partner ● ]           |  |  |               442                    |  |
+|  |                                               |  |  |  Core Human Capital:      285 pts    |  |
+|  | 2. Your Age                                   |  |  |  Spouse Factors:           32 pts    |  |
+|  | [ 18-29 ] [ 30 ] [ 31 ] [ 32 ● ] [ 33 ] [34+] |  |  |  Skill Transferability:    75 pts    |  |
+|  |                                               |  |  |  Additional / French:      50 pts    |  |
+|  | 3. Highest Education (ECA Equivalence)        |  |  |  ----------------------------------  |  |
+|  | [ Bachelor's ] [ Master's ● ] [ Two Degrees ] |  |  |  2026 DRAW COMPARISON:               |  |
+|  |                                               |  |  |  🟢 French Draw (435):     QUALIFIES |  |
+|  | 4. English Language (IELTS / CELPIP / PTE)    |  |  |  🟡 Healthcare Draw (445): -3 PTS    |  |
+|  | L:[8.0]  R:[7.5]  W:[7.0]  S:[7.5] -> CLB 9   |  |  |  🔴 General Draw (510+):   NEEDS PNP |  |
+|  |                                               |  |  |  ----------------------------------  |  |
+|  | 5. Skilled Work Experience in UAE/Abroad      |  |  |  🔓 UNLOCK YOUR SCORE BOOSTER PLAN:  |  |
+|  | [ 1 Yr ]  [ 2 Yrs ]  [ 3+ Years (Max Pts) ● ] |  |  |  [ Your Name                       ] |  |
+|  +-----------------------------------------------+  |  |  [ UAE WhatsApp (+971...)          ] |  |
+|                                                     |  |  [ Send My CRS Plan via WhatsApp → ] |  |
+|                                                     |  +--------------------------------------+  |
++--------------------------------------------------------------------------------------------------+

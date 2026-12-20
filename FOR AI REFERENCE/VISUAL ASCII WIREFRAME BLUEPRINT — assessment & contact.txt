@@ -1,0 +1,21 @@
++--------------------------------------------------------------------------------------------------+
+|  PROGRESS: [████████████████████████████░░░░░░░░░ 75% Complete — Step 3 of 4]                    |
++--------------------------------------------------------------------------------------------------+
+|  LEFT 7 COLS: INTERACTIVE ASSESSMENT WIZARD         |  RIGHT 5 COLS: WHY BOOK WITH US (TRUST)    |
+|  +-----------------------------------------------+  |  +--------------------------------------+  |
+|  | Step 3: Your UAE & Licensing Profile          |  |  | 🛡️ REGULATED DUBAI REPRESENTATION    |  |
+|  |                                               |  |  | • Australia: Renu Vashist            |  |
+|  | Where do you currently live?                  |  |  |   (OMARA MARN 0849170)               |  |
+|  | [ Dubai ● ] [ Abu Dhabi ] [ Sharjah/Other ]   |  |  | • Canada: CICC-Licensed RCICs        |  |
+|  |                                               |  |  | • UAE Trade Licence: 869662          |  |
+|  | Do you hold an active UAE professional        |  |  | ------------------------------------ |  |
+|  | license (DHA, DOH, MOHAP, Eng)?               |  |  | 📍 VISIT OUR SHEIKH ZAYED RD OFFICE  |  |
+|  | [ Yes — Active License ● ] [ No / N/A ]       |  |  | Sama Tower, 6th Floor, Office 605    |  |
+|  |                                               |  |  | (3-Min Walk from WTC Metro Station)  |  |
+|  | English / Language Test Status:               |  |  | 📞 Landline: +971 4 575 9314         |  |
+|  | [ Taken IELTS/OET/PTE ] [ Preparing Soon ● ]  |  |  | 💬 WhatsApp: +971 52 318 2410        |  |
+|  |                                               |  |  | ------------------------------------ |  |
+|  | [ ← Back ]          [ Continue to Step 4 → ]  |  |  | ⭐ "Clear checklists and realistic   |  |
+|  +-----------------------------------------------+  |  |    timelines from day one." — Samer  |  |
+|                                                     |  +--------------------------------------+  |
++--------------------------------------------------------------------------------------------------+

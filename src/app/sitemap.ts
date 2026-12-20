@@ -1,0 +1,31 @@
+import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/site";
+import { DESTINATIONS } from "@/data/destinations";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+  const staticRoutes = [
+    "",
+    "/destinations",
+    "/services",
+    "/services/schengen-visa",
+    "/about",
+    "/contact",
+    "/privacy-policy",
+    "/terms-conditions",
+  ].map((route) => ({
+    url: `${SITE.url}${route}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: route === "" ? 1 : 0.8,
+  }));
+
+  const destinationRoutes = DESTINATIONS.map((dest) => ({
+    url: `${SITE.url}/destinations/${dest.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: dest.featured ? 0.9 : 0.7,
+  }));
+
+  return [...staticRoutes, ...destinationRoutes];
+}

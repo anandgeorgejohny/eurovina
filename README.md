@@ -1,74 +1,61 @@
-# EuroVina — Europe Migration Consultancy Website
+# Eurovian Migration — Website
 
-A static, dependency-free marketing site for **EuroVina**, a Europe-only migration consultancy
-for UAE residents. Positioning: one core product — legitimate European migration through genuine
-work permits, verified employers, official visa appointments and honest visa support.
+A modern **Next.js (App Router) + TypeScript + Tailwind CSS** website for **Eurovian Migration**, designed around the **Eurovian Signature Light** direction (Pure White `#FFFFFF`, Pearl White `#F8F9FC`, Warm Ivory `#FAF8F3`, Royal Navy `#061747`, Midnight Navy `#030D2C`, and Champagne Gold `#C9A45C`).
 
-The site structure (landing page + service pages + route pages + blog + legal pages) mirrors the
-genre of a modern visa-consultancy website. All copy, styling, testimonials and assets here are
-original EuroVina content authored for this project.
+## Key Highlights
 
-## Structure
+- **Brand Identity:** Standardised exclusively as **Eurovian Migration**, using your original logo files (`public/images/brand/logo-horizontal.png` / `logo-horizontal-2x.png`) unchanged.
+- **3D & Scroll Craft:** Dynamic **Three.js / React Three Fiber** sculpted 3D golden eagle relief derived directly from the official brand monogram, paired with **GSAP + ScrollTrigger** architectural scroll motion and progressive journey line. Automatically simplified on mobile and respects `prefers-reduced-motion`.
+- **Editorial Photography Placeholders:** Every visual container uses `VisualFrame` to hold its locked aspect ratio and specify the exact photography brief (slot title, subject direction, lighting, aspect ratio, and target filename) so final photography can be dropped in cleanly.
+- **No Fabricated Claims:** Zero synthetic statistics, fake testimonials, flags, aeroplanes, or visa approval guarantees.
+- **Secure Enquiry Backend:** `POST /api/consultation` with strict Zod validation, honeypot spam protection, per-IP rate limiting, HTML escaping, and pluggable Resend email / signed HTTPS webhook delivery.
+
+## Project Structure
 
 ```
-EUROVINA/
-├── index.html                      Homepage (hero, application form, pillars, destinations,
-│                                   differentiators, stats, premium flow, reviews, process,
-│                                   articles, FAQ, contact, footer)
-├── pages/
-│   ├── work-permits.html           Core service overview — 8 country routes, sticky section nav,
-│   │                               timeline, document list, comparison table, FAQ
-│   ├── visa-appointments.html      Appointment desk service + refusal-recovery section
-│   ├── germany-work-permit.html    Germany route page (apply form, pathways, documents, process)
-│   ├── netherlands-work-permit.html Netherlands route page
-│   ├── poland-work-permit.html     Poland route page
-│   ├── schengen-visa-from-uae.html Schengen short-stay service page
-│   ├── blog.html                   Guide listing + four full-length original guides
-│   ├── privacy-policy.html         Privacy policy
-│   └── terms-conditions.html       Terms & conditions
-├── styles/style.css                Design system + premium effects layer
-├── scripts/main.js                 Nav, reveals, marquees, counters, forms, back-to-top
-└── images/logo.svg                 EuroVina logo mark (original SVG)
+src/
+├── app/
+│   ├── api/consultation/route.ts    Secure enquiry backend endpoint
+│   ├── destinations/
+│   │   ├── page.tsx                 Supported 21 European destinations & comparison table
+│   │   └── [slug]/page.tsx          Static route pages (21 European destinations)
+│   ├── services/page.tsx            Core services overview & FAQs
+│   ├── about/page.tsx               Consultancy ethos & operating standards
+│   ├── contact/page.tsx             Consultation booking & verified contact info
+│   ├── privacy-policy/page.tsx      Privacy policy
+│   ├── terms-conditions/page.tsx    Terms & conditions
+│   ├── layout.tsx                   Fonts (Plus Jakarta Sans, Cormorant Garamond, Inter) + shell
+│   ├── page.tsx                     Cinematic visual-first homepage
+│   ├── sitemap.ts & robots.ts       SEO metadata routes
+│   └── globals.css                  Eurovian Signature Light design tokens & styles
+├── components/
+│   ├── home/                        Hero, Vacancy Tiles, Destinations, Services, Why, Journey, About, Consultation
+│   ├── GoldenEagle3D.tsx            R3F 3D sculpted golden eagle relief + error boundary
+│   ├── VisualFrame.tsx              Architectural photography placeholder container
+│   ├── Navbar.tsx                   Floating translucent white navbar + mobile drawer
+│   ├── Footer.tsx                   Midnight Navy footer with original white/gold logo
+│   └── ConsultationForm.tsx         Accessible validated enquiry form
+├── data/                            Destinations (21), vacancies (10 hubs), services (6), journey definitions
+└── lib/                             Centralized config (`site.ts`), Zod schema (`validation.ts`)
 ```
 
-## Running it
+## Getting Started
 
-Open `index.html` directly in a browser, or serve the folder:
-
-```powershell
-python -m http.server 8080
-# then visit http://localhost:8080
+```bash
+cp .env.example .env.local
+npm install
+npm run dev
 ```
 
-## Premium UI effects included
+Visit `http://localhost:3000`.
 
-- Sticky glass header + animated stats ticker marquee
-- Scroll-reveal animations with sibling stagger (auto-applied site-wide)
-- Animated gradient mesh backgrounds on hero/page-hero sections
-- Animated gradient text on key headlines (`.grad-text`)
-- Card shimmer on hover, lift-and-glow hover states
-- Animated stat counters via IntersectionObserver
-- Auto-scrolling reviews rail (pauses on hover)
-- Sticky in-page section navigation with active-section tracking on long pages
-- Numbered timelines, comparison tables, accordion FAQs (`<details>`, no JS needed)
-- Back-to-top button, floating WhatsApp consultation button
-- Fully responsive with mobile drawer navigation
+## Before Deploying to Production
 
-## Before going live — replace these placeholders
+1. **Populate `.env.local`** (see `.env.example`) with verified company contact details (`NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_OFFICE_ADDRESS`, `NEXT_PUBLIC_OFFICE_HOURS`).
+2. **Configure enquiry delivery** by supplying either `RESEND_API_KEY` + `ENQUIRY_TO_EMAIL` or `ENQUIRY_WEBHOOK_URL` (+ optional `ENQUIRY_WEBHOOK_SECRET`).
+3. **Replace photography placeholder frames** with final high-resolution `.webp` photographs matching the filename, aspect ratio, and lighting brief inside each `VisualFrame`.
+4. **Verify supported destinations** in `src/data/destinations.ts` against Eurovian Migration's active service list.
 
-1. **WhatsApp number** — `97140001234` placeholder appears in:
-   - `scripts/main.js` (`FORM_ENDPOINT`)
-   - every `wa.me/...` link in each HTML page
-2. **Phone numbers / emails / office address** — `+971 4 000 1234`, `hello@eurovina.ae`,
-   `Office 000, Level 2, Business Bay, Dubai` are placeholders across all pages.
-3. **Testimonials** — homepage review cards are labelled sample placeholders; replace with
-   genuine, verifiable client statements before launch.
-4. **Stats** — homepage counter figures (`data-count` values) are illustrative; set real numbers.
-5. **Media/badge strip** — intentionally shows integrity commitments rather than fabricated press
-   logos; swap in real credentials if and when they exist.
+## Content Boundaries
 
-## Content boundaries baked in
-
-The site states plainly that EuroVina is a private consultancy, not a government authority, that
-visas and permits cannot be guaranteed, and that only genuine employer-backed routes are accepted.
-Keep those statements — they are the brand's differentiator.
+Eurovian Migration is an independent private consultancy—not a government authority, embassy, consulate, or visa application centre. Visas and permits cannot be guaranteed.
