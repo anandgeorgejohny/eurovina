@@ -35,7 +35,6 @@ export function ServicePageTemplate({
             alt=""
             aria-hidden="true"
             className="h-full w-full object-cover object-center"
-            onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
           />
         </div>
         <div className="ev-container relative z-10">

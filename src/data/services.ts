@@ -109,7 +109,7 @@ export const SERVICES: ServiceItem[] = [
     },
   },
   {
-    id: "student-admissions",
+    id: "student-visas-and-admissions",
     slug: "student-visas-and-admissions",
     number: "04",
     title: "Student Visas & University Admissions",
@@ -140,7 +140,7 @@ export const SERVICES: ServiceItem[] = [
     },
   },
   {
-    id: "employment-visa",
+    id: "employment-visa-assistance",
     slug: "employment-visa-assistance",
     number: "05",
     title: "Employment Visa & Post-Permit Process",
@@ -171,7 +171,7 @@ export const SERVICES: ServiceItem[] = [
     },
   },
   {
-    id: "other-visas",
+    id: "other-visa-consultation",
     slug: "other-visa-consultation",
     number: "06",
     title: "Advisory & Refusal Consultation",
