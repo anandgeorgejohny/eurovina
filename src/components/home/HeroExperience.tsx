@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowDownRight, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { assetPath } from "@/lib/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -140,7 +141,7 @@ export function HeroExperience() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/generated/hero-south-asian-bg.webp"
+          src={assetPath("/images/generated/hero-south-asian-bg.webp")}
           alt="South Asian professionals walking along a sunlit European financial boulevard"
           className="h-full w-full object-cover object-[72%_25%]"
         />
@@ -281,7 +282,7 @@ export function HeroExperience() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={card.src}
+                    src={assetPath(card.src)}
                     alt={card.alt}
                     className="h-full w-full object-cover"
                     style={{ aspectRatio: "4/3" }}

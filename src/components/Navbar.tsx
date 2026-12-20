@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { assetPath, SITE } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 const SERVICE_MENU = [
@@ -145,8 +145,8 @@ export function Navbar() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/brand/logo-horizontal.png"
-              srcSet="/images/brand/logo-horizontal.png 1x, /images/brand/logo-horizontal-2x.png 2x"
+              src={assetPath("/images/brand/logo-horizontal.png")}
+              srcSet={`${assetPath("/images/brand/logo-horizontal.png")} 1x, ${assetPath("/images/brand/logo-horizontal-2x.png")} 2x`}
               alt="Eurovian Migration"
               className="h-7 w-auto object-contain sm:h-8"
             />

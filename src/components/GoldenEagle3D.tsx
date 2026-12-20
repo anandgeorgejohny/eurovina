@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { assetPath } from "@/lib/site";
 
 interface EagleReliefProps {
   scrollProgress: number;
@@ -24,8 +25,8 @@ function EagleReliefMesh({ scrollProgress, onFirstRender }: EagleReliefProps) {
     const loader = new THREE.TextureLoader();
 
     Promise.all([
-      loader.loadAsync("/images/brand/eagle-only.png"),
-      loader.loadAsync("/images/brand/eagle-heightmap.png"),
+      loader.loadAsync(assetPath("/images/brand/eagle-only.png")),
+      loader.loadAsync(assetPath("/images/brand/eagle-heightmap.png")),
     ])
       .then(([color, height]) => {
         if (!active) {
@@ -241,7 +242,7 @@ export function GoldenEagle3D({
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/brand/eagle-only.png"
+        src={assetPath("/images/brand/eagle-only.png")}
         alt="Eurovian Migration golden eagle emblem"
         className="relative z-10 h-full max-h-[215px] w-auto object-contain drop-shadow-[0_20px_32px_rgba(6,23,71,0.16)] sm:max-h-[255px]"
       />

@@ -29,6 +29,15 @@ export const SITE = {
     "Eurovian Migration is an independent private consultancy and is not affiliated with any government, embassy, consulate, or official visa application centre. We do not issue visas, work permits, or residence documents, and all immigration decisions rest solely with the relevant authorities.",
 } as const;
 
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export function assetPath(path: string): string {
+  if (!path.startsWith("/") || !BASE_PATH || path.startsWith(`${BASE_PATH}/`)) {
+    return path;
+  }
+  return `${BASE_PATH}${path}`;
+}
+
 export function hasAnyVerifiedContact(): boolean {
   const { email, phone, whatsapp, address } = SITE.contact;
   return Boolean(email || phone || whatsapp || address);

@@ -4,7 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatBot } from "@/components/ChatBot";
-import { SITE } from "@/lib/site";
+import { assetPath, SITE } from "@/lib/site";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -40,11 +40,11 @@ export const metadata: Metadata = {
   description: SITE.description,
   icons: {
     icon: [
-      { url: "/favicon.ico" },
-      { url: "/images/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/images/brand/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: assetPath("/favicon.ico") },
+      { url: assetPath("/images/brand/favicon-32.png"), sizes: "32x32", type: "image/png" },
+      { url: assetPath("/images/brand/favicon-16.png"), sizes: "16x16", type: "image/png" },
     ],
-    apple: [{ url: "/images/brand/favicon-180.png", sizes: "180x180" }],
+    apple: [{ url: assetPath("/images/brand/favicon-180.png"), sizes: "180x180" }],
   },
   openGraph: {
     type: "website",

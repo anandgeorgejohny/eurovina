@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { assetPath, SITE } from "@/lib/site";
 import { FEATURED_DESTINATIONS } from "@/data/destinations";
 
 export function Footer() {
@@ -18,8 +18,8 @@ export function Footer() {
             <Link href="/" className="inline-block" aria-label="Eurovian Migration">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/brand/logo-horizontal.png"
-                srcSet="/images/brand/logo-horizontal.png 1x, /images/brand/logo-horizontal-2x.png 2x"
+                src={assetPath("/images/brand/logo-horizontal.png")}
+                srcSet={`${assetPath("/images/brand/logo-horizontal.png")} 1x, ${assetPath("/images/brand/logo-horizontal-2x.png")} 2x`}
                 alt="Eurovian Migration"
                 className="h-10 w-auto object-contain sm:h-11"
               />

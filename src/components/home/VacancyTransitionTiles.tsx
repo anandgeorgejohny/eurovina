@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { assetPath } from "@/lib/site";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import {
@@ -317,7 +318,7 @@ export function VacancyTransitionTiles() {
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-ivory">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={tile.imageSrc}
+                      src={assetPath(tile.imageSrc)}
                       alt={tile.imageAlt}
                       className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
                     />

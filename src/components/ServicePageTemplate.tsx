@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Plus } from "lucide-react";
 import { VisualFrame } from "@/components/VisualFrame";
+import { assetPath } from "@/lib/site";
 import { ConsultationForm } from "@/components/ConsultationForm";
 import type { ServiceItem } from "@/data/services";
 import type { ENQUIRY_SERVICES } from "@/lib/validation";
@@ -31,7 +32,7 @@ export function ServicePageTemplate({
         <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.07]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/generated/south-asian-bg.webp"
+            src={assetPath("/images/generated/hero-south-asian-bg.webp")}
             alt=""
             aria-hidden="true"
             className="h-full w-full object-cover object-center"

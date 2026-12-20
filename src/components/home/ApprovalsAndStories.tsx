@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { assetPath } from "@/lib/site";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import {
@@ -240,7 +241,7 @@ export function ApprovalsAndStories() {
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-pearl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={activeStory.imageSrc}
+                  src={assetPath(activeStory.imageSrc)}
                   alt={activeStory.imageAlt}
                   className="h-full w-full object-cover object-center"
                 />

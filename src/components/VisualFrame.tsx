@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import { assetPath } from "@/lib/site";
 import type { ImageBrief } from "@/data/destinations";
 import { ImageIcon } from "lucide-react";
 
@@ -39,7 +40,7 @@ export function VisualFrame({
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={brief.imageSrc}
+          src={assetPath(brief.imageSrc)}
           alt={brief.imageAlt || brief.slot}
           className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
         />
