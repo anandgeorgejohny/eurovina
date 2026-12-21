@@ -3,14 +3,29 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+} from "framer-motion";
+import {
+  ArrowUpRight,
+  Briefcase,
+  ChevronDown,
+  Globe,
+  Home,
+  Mail,
+  Menu,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 import { assetPath, SITE } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 const SERVICE_MENU = [
   {
-    label: "Unskilled Work Permits",
-    sub: "10 direct employer tie-up countries",
+    label: "Employer-Backed Work Permits",
+    sub: "10 operational employer tie-up hubs",
     href: "/services/unskilled-work-permits",
   },
   {
@@ -42,7 +57,7 @@ const SERVICE_MENU = [
 
 const DESTINATION_MENU = [
   {
-    group: "Unskilled Employer Hubs (10)",
+    group: "Employer Tie-Up Hubs (10)",
     items: [
       { label: "Malta", href: "/destinations/malta" },
       { label: "Portugal", href: "/destinations/portugal" },
@@ -75,6 +90,34 @@ const DESTINATION_MENU = [
   },
 ];
 
+type TabId = "home" | "destinations" | "services" | "about" | "contact";
+
+const NAV_TABS: {
+  id: TabId;
+  label: string;
+  href: string;
+  icon: typeof Home;
+  hasDropdown?: "destinations" | "services";
+}[] = [
+  { id: "home", label: "Home", href: "/", icon: Home },
+  {
+    id: "destinations",
+    label: "Destinations",
+    href: "/destinations",
+    icon: Globe,
+    hasDropdown: "destinations",
+  },
+  {
+    id: "services",
+    label: "Services",
+    href: "/services",
+    icon: Briefcase,
+    hasDropdown: "services",
+  },
+  { id: "about", label: "About", href: "/about", icon: ShieldCheck },
+  { id: "contact", label: "Contact", href: "/contact", icon: Mail },
+];
+
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -82,13 +125,24 @@ export function Navbar() {
   const [openMenu, setOpenMenu] = useState<"services" | "destinations" | null>(
     null
   );
+  const [hoveredTab, setHoveredTab] = useState<TabId | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<
     "services" | "destinations" | null
   >(null);
   const navWrapRef = useRef<HTMLDivElement>(null);
 
+  const activeTab: TabId = pathname.startsWith("/destinations")
+    ? "destinations"
+    : pathname.startsWith("/services")
+      ? "services"
+      : pathname.startsWith("/about")
+        ? "about"
+        : pathname.startsWith("/contact")
+          ? "contact"
+          : "home";
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 28);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -116,7 +170,10 @@ export function Navbar() {
       }
     }
     function handleEsc(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpenMenu(null);
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
     }
     document.addEventListener("mousedown", handleOutside);
     document.addEventListener("keydown", handleEsc);
@@ -127,20 +184,28 @@ export function Navbar() {
   }, []);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-        {/* CONSTANT SIZE ON SCROLL — strictly same max-width, padding, height, and logo size */}
-        <div
+        <motion.div
           ref={navWrapRef}
-          className={cn(
-            "pointer-events-auto relative mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-4 rounded-full px-5 transition-[background,border-color,box-shadow] duration-300 sm:px-7",
-            scrolled ? "ev-liquid-glass-scrolled" : "ev-liquid-glass"
-          )}
+          initial={{ y: -14, opacity: 0 }}
+          animate={{
+            y: 0,
+            opacity: 1,
+            scale: scrolled ? 0.975 : 1,
+          }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-auto relative mx-auto flex max-w-[1320px] items-center justify-between gap-3"
         >
-          {/* Left: Unmodified Original Eurovian Migration Logo */}
+          {/* Left Anchor: Dark-Navy Glass Logo Pill */}
           <Link
             href="/"
-            className="flex shrink-0 items-center rounded-full bg-royal-navy px-4 py-2 transition-colors duration-200 hover:bg-midnight-navy focus-visible:rounded-full"
+            className={cn(
+              "flex h-[54px] shrink-0 items-center rounded-full border px-4 backdrop-blur-xl transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B55C] sm:px-5",
+              scrolled
+                ? "border-[#D9B55C]/35 bg-[#08142E]/92 shadow-[0_14px_34px_-12px_rgba(3,10,24,0.55)]"
+                : "border-[#D9B55C]/25 bg-[#0B1B3D]/85 shadow-[0_12px_28px_-12px_rgba(3,10,24,0.45)]"
+            )}
             aria-label="Eurovian Migration — Home"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -148,230 +213,224 @@ export function Navbar() {
               src={assetPath("/images/brand/logo-horizontal.png")}
               srcSet={`${assetPath("/images/brand/logo-horizontal.png")} 1x, ${assetPath("/images/brand/logo-horizontal-2x.png")} 2x`}
               alt="Eurovian Migration"
-              className="h-7 w-auto object-contain sm:h-8"
+              className="h-7 w-auto object-contain sm:h-[30px]"
             />
           </Link>
 
-          {/* Centre: High-contrast Desktop Nav with Dropdowns */}
+          {/* Center Anchor: Expandable Glass Pill Dock */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 lg:flex"
+            className={cn(
+              "relative hidden h-[54px] items-center gap-1 rounded-full border p-1.5 backdrop-blur-2xl transition-all duration-300 lg:flex",
+              scrolled
+                ? "border-[#D9B55C]/25 bg-[#08142E]/90 shadow-[0_16px_42px_-12px_rgba(3,10,24,0.6),inset_0_1px_0_rgba(255,255,255,0.12)]"
+                : "border-white/15 bg-[#08142E]/78 shadow-[0_12px_40px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.14)]"
+            )}
+            onMouseLeave={() => {
+              setHoveredTab(null);
+              setOpenMenu(null);
+            }}
           >
-            <Link
-              href="/"
-              aria-current={pathname === "/" ? "page" : undefined}
-              className={cn(
-                "relative rounded-full px-4 py-2 font-sans text-[14px] font-semibold transition-colors",
-                pathname === "/"
-                  ? "text-[#061747]"
-                  : "text-[#111C33] hover:text-[#061747]"
-              )}
-            >
-              Home
-              {pathname === "/" && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-champagne-gold"
-                />
-              )}
-            </Link>
+            {NAV_TABS.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              const isExpanded = isActive || hoveredTab === tab.id || openMenu === tab.hasDropdown;
 
-            {/* Destinations Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setOpenMenu("destinations")}
-              onMouseLeave={() => setOpenMenu(null)}
-            >
-              <button
-                type="button"
-                aria-expanded={openMenu === "destinations"}
-                onClick={() =>
-                  setOpenMenu((prev) =>
-                    prev === "destinations" ? null : "destinations"
-                  )
-                }
-                className={cn(
-                  "relative inline-flex items-center gap-1 rounded-full px-4 py-2 font-sans text-[14px] font-semibold transition-colors",
-                  pathname.startsWith("/destinations")
-                    ? "text-[#061747]"
-                    : "text-[#111C33] hover:text-[#061747]"
-                )}
-              >
-                <span>Destinations</span>
-                <ChevronDown
-                  className={cn(
-                    "h-3.5 w-3.5 transition-transform duration-200",
-                    openMenu === "destinations" && "rotate-180"
+              const innerContent = (
+                <>
+                  {isActive && (
+                    <motion.span
+                      layoutId="eurovianActiveTab"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-[#D9B55C] shadow-[0_4px_16px_rgba(217,181,92,0.4)]"
+                      aria-hidden="true"
+                    />
                   )}
-                />
-                {pathname.startsWith("/destinations") && (
                   <span
-                    aria-hidden="true"
-                    className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-champagne-gold"
-                  />
-                )}
-              </button>
+                    className={cn(
+                      "relative z-10 inline-flex items-center gap-2 whitespace-nowrap px-2 py-1 text-[13.5px] font-semibold transition-colors",
+                      isActive
+                        ? "text-[#08142E]"
+                        : "text-white/85 hover:text-white"
+                    )}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" strokeWidth={2} />
+                    <AnimatePresence initial={false}>
+                      {isExpanded && (
+                        <motion.span
+                          key={`${tab.id}-label`}
+                          initial={{ width: 0, opacity: 0 }}
+                          animate={{ width: "auto", opacity: 1 }}
+                          exit={{ width: 0, opacity: 0 }}
+                          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          {tab.label}
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                    {tab.hasDropdown && isExpanded && (
+                      <ChevronDown
+                        className={cn(
+                          "h-3.5 w-3.5 shrink-0 transition-transform duration-200",
+                          openMenu === tab.hasDropdown && "rotate-180"
+                        )}
+                      />
+                    )}
+                  </span>
+                </>
+              );
 
-              {openMenu === "destinations" && (
-                <div className="ev-liquid-dropdown absolute top-full left-1/2 mt-3 w-[560px] -translate-x-1/2 rounded-2xl p-6">
-                  <div className="grid grid-cols-2 gap-6">
-                    {DESTINATION_MENU.map((group) => (
-                      <div key={group.group}>
-                        <p className="mb-3 border-b border-soft-silver pb-2 text-[11px] font-bold tracking-[0.12em] text-[#6E4F12] uppercase">
-                          {group.group}
-                        </p>
-                        <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5">
-                          {group.items.map((item) => (
-                            <li key={`${group.group}-${item.label}`}>
+              if (tab.hasDropdown) {
+                return (
+                  <div
+                    key={tab.id}
+                    className="relative"
+                    onMouseEnter={() => {
+                      setHoveredTab(tab.id);
+                      setOpenMenu(tab.hasDropdown!);
+                    }}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={openMenu === tab.hasDropdown}
+                      aria-label={tab.label}
+                      onFocus={() => {
+                        setHoveredTab(tab.id);
+                        setOpenMenu(tab.hasDropdown!);
+                      }}
+                      onClick={() =>
+                        setOpenMenu((prev) =>
+                          prev === tab.hasDropdown ? null : tab.hasDropdown!
+                        )
+                      }
+                      className="relative flex h-[40px] cursor-pointer items-center rounded-full px-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[#D9B55C]"
+                    >
+                      {innerContent}
+                    </button>
+
+                    <AnimatePresence>
+                      {openMenu === tab.hasDropdown && tab.hasDropdown === "destinations" && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                          className="absolute top-full left-1/2 mt-4 w-[580px] -translate-x-1/2 rounded-2xl border border-white/15 bg-[#07111A]/94 p-6 text-white shadow-[0_28px_68px_-20px_rgba(3,10,24,0.75)] backdrop-blur-2xl"
+                        >
+                          <div className="grid grid-cols-2 gap-6">
+                            {DESTINATION_MENU.map((group) => (
+                              <div key={group.group}>
+                                <p className="mb-3 border-b border-white/12 pb-2 text-[11px] font-bold tracking-[0.14em] text-[#D9B55C] uppercase">
+                                  {group.group}
+                                </p>
+                                <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
+                                  {group.items.map((item) => (
+                                    <li key={`${group.group}-${item.label}`}>
+                                      <Link
+                                        href={item.href}
+                                        onClick={() => setOpenMenu(null)}
+                                        className="block rounded-lg px-2 py-1.5 text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-[#D9B55C]"
+                                      >
+                                        {item.label}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="mt-5 flex items-center justify-between border-t border-white/12 pt-4">
+                            <span className="text-xs text-slate-300/80">
+                              All 21 supported European corridors
+                            </span>
+                            <Link
+                              href="/destinations"
+                              onClick={() => setOpenMenu(null)}
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#D9B55C] hover:text-white"
+                            >
+                              <span>View comparison directory</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </Link>
+                          </div>
+                        </motion.div>
+                      )}
+
+                      {openMenu === tab.hasDropdown && tab.hasDropdown === "services" && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                          className="absolute top-full left-1/2 mt-4 w-[440px] -translate-x-1/2 rounded-2xl border border-white/15 bg-[#07111A]/94 p-4 text-white shadow-[0_28px_68px_-20px_rgba(3,10,24,0.75)] backdrop-blur-2xl"
+                        >
+                          <div className="space-y-1">
+                            {SERVICE_MENU.map((item) => (
                               <Link
+                                key={item.href}
                                 href={item.href}
                                 onClick={() => setOpenMenu(null)}
-                                className="block rounded-md px-2 py-1 text-[13px] font-medium text-charcoal-navy transition-colors hover:bg-ivory hover:text-royal-navy"
+                                className="group flex items-start justify-between gap-3 rounded-xl px-3.5 py-2.5 transition-colors hover:bg-white/10"
                               >
-                                {item.label}
+                                <div>
+                                  <span className="block font-sans text-[13.5px] font-semibold text-white group-hover:text-[#D9B55C]">
+                                    {item.label}
+                                  </span>
+                                  <span className="block text-[12px] text-slate-300/80">
+                                    {item.sub}
+                                  </span>
+                                </div>
+                                <ArrowUpRight className="mt-1 h-3.5 w-3.5 shrink-0 text-[#D9B55C] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                               </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
+                            ))}
+                          </div>
+                          <div className="mt-3 border-t border-white/12 px-3 pt-3">
+                            <Link
+                              href="/services"
+                              onClick={() => setOpenMenu(null)}
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#D9B55C] hover:text-white"
+                            >
+                              <span>View all services overview</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </Link>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
-                  <div className="mt-5 flex items-center justify-between border-t border-soft-silver pt-4">
-                    <span className="text-xs text-slate-grey">
-                      All 21 supported European corridors
-                    </span>
-                    <Link
-                      href="/destinations"
-                      onClick={() => setOpenMenu(null)}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-royal-navy hover:text-[#6E4F12]"
-                    >
-                      <span>View comparison directory</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
+                );
+              }
 
-            {/* Services Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setOpenMenu("services")}
-              onMouseLeave={() => setOpenMenu(null)}
-            >
-              <button
-                type="button"
-                aria-expanded={openMenu === "services"}
-                onClick={() =>
-                  setOpenMenu((prev) =>
-                    prev === "services" ? null : "services"
-                  )
-                }
-                className={cn(
-                  "relative inline-flex items-center gap-1 rounded-full px-4 py-2 font-sans text-[14px] font-semibold transition-colors",
-                  pathname.startsWith("/services")
-                    ? "text-[#061747]"
-                    : "text-[#111C33] hover:text-[#061747]"
-                )}
-              >
-                <span>Services</span>
-                <ChevronDown
-                  className={cn(
-                    "h-3.5 w-3.5 transition-transform duration-200",
-                    openMenu === "services" && "rotate-180"
-                  )}
-                />
-                {pathname.startsWith("/services") && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-champagne-gold"
-                  />
-                )}
-              </button>
-
-              {openMenu === "services" && (
-                <div className="ev-liquid-dropdown absolute top-full left-1/2 mt-3 w-[440px] -translate-x-1/2 rounded-2xl p-4">
-                  <div className="space-y-1">
-                    {SERVICE_MENU.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setOpenMenu(null)}
-                        className="flex items-start justify-between gap-3 rounded-xl px-3.5 py-2.5 transition-colors hover:bg-ivory"
-                      >
-                        <div>
-                          <span className="block font-sans text-[13.5px] font-semibold text-royal-navy">
-                            {item.label}
-                          </span>
-                          <span className="block text-[12px] text-slate-grey">
-                            {item.sub}
-                          </span>
-                        </div>
-                        <ArrowUpRight className="mt-1 h-3.5 w-3.5 shrink-0 text-[#6E4F12]" />
-                      </Link>
-                    ))}
-                  </div>
-                  <div className="mt-3 border-t border-soft-silver pt-3 px-3">
-                    <Link
-                      href="/services"
-                      onClick={() => setOpenMenu(null)}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-royal-navy hover:text-[#6E4F12]"
-                    >
-                      <span>View all services overview</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <Link
-              href="/about"
-              aria-current={pathname.startsWith("/about") ? "page" : undefined}
-              className={cn(
-                "relative rounded-full px-4 py-2 font-sans text-[14px] font-semibold transition-colors",
-                pathname.startsWith("/about")
-                  ? "text-[#061747]"
-                  : "text-[#111C33] hover:text-[#061747]"
-              )}
-            >
-              About
-              {pathname.startsWith("/about") && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-champagne-gold"
-                />
-              )}
-            </Link>
-
-            <Link
-              href="/contact"
-              aria-current={pathname.startsWith("/contact") ? "page" : undefined}
-              className={cn(
-                "relative rounded-full px-4 py-2 font-sans text-[14px] font-semibold transition-colors",
-                pathname.startsWith("/contact")
-                  ? "text-[#061747]"
-                  : "text-[#111C33] hover:text-[#061747]"
-              )}
-            >
-              Contact
-              {pathname.startsWith("/contact") && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-champagne-gold"
-                />
-              )}
-            </Link>
+              return (
+                <Link
+                  key={tab.id}
+                  href={tab.href}
+                  aria-current={isActive ? "page" : undefined}
+                  aria-label={tab.label}
+                  onMouseEnter={() => {
+                    setHoveredTab(tab.id);
+                    setOpenMenu(null);
+                  }}
+                  onFocus={() => {
+                    setHoveredTab(tab.id);
+                    setOpenMenu(null);
+                  }}
+                  className="relative flex h-[40px] items-center rounded-full px-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[#D9B55C]"
+                >
+                  {innerContent}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Right: Fixed-size Gold CTA + Mobile Trigger */}
+          {/* Right Anchor: Warm Gold CTA Pill + Mobile Menu Trigger */}
           <div className="flex items-center gap-2.5">
             <Link
               href="/contact#consultation-form"
-              className="ev-btn-gold hidden whitespace-nowrap px-5 py-2.5 text-[13.5px] sm:inline-flex"
+              className="hidden h-[54px] items-center gap-2 whitespace-nowrap rounded-full border border-[#E8CA7A]/60 bg-gradient-to-b from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] px-6 font-sans text-[13.5px] font-bold text-[#08142E] shadow-[0_10px_28px_-10px_rgba(217,181,92,0.6),inset_0_1px_0_rgba(255,255,255,0.45)] transition-all hover:brightness-105 sm:inline-flex"
             >
               <span>Book Consultation</span>
-              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
+              <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
             </Link>
 
             <button
@@ -379,161 +438,175 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-royal-navy/20 bg-white/90 text-royal-navy transition-colors hover:border-champagne-gold lg:hidden"
+              className="inline-flex h-[48px] w-[48px] items-center justify-center rounded-full border border-white/20 bg-[#08142E]/88 text-white shadow-lg backdrop-blur-xl transition-colors hover:border-[#D9B55C] lg:hidden"
             >
               {mobileOpen ? (
-                <X className="h-4.5 w-4.5" strokeWidth={2} />
+                <X className="h-5 w-5" strokeWidth={2} />
               ) : (
-                <Menu className="h-4.5 w-4.5" strokeWidth={2} />
+                <Menu className="h-5 w-5" strokeWidth={2} />
               )}
             </button>
           </div>
-        </div>
+        </motion.div>
       </header>
 
-      {/* Mobile Drawer with Accordion Dropdowns */}
-      <div
-        className={cn(
-          "fixed inset-0 z-40 transition-all duration-300 lg:hidden",
-          mobileOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
-        )}
-        aria-hidden={!mobileOpen}
-      >
-        <div
-          className="absolute inset-0 bg-midnight-navy/40 backdrop-blur-sm"
-          onClick={() => setMobileOpen(false)}
-        />
-        <nav
-          aria-label="Mobile navigation"
-          className={cn(
-            "ev-liquid-dropdown absolute inset-x-3 top-[86px] max-h-[calc(100svh-104px)] overflow-y-auto rounded-3xl p-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            mobileOpen ? "translate-y-0" : "-translate-y-4"
-          )}
-        >
-          <div className="flex flex-col divide-y divide-soft-silver">
-            <Link
-              href="/"
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 lg:hidden"
+          >
+            <div
+              className="absolute inset-0 bg-[#040A18]/65 backdrop-blur-sm"
               onClick={() => setMobileOpen(false)}
-              className="py-3.5 font-sans text-base font-semibold text-royal-navy"
+            />
+            <motion.nav
+              aria-label="Mobile navigation"
+              initial={{ opacity: 0, y: -16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-x-3 top-[78px] max-h-[calc(100svh-96px)] overflow-y-auto rounded-3xl border border-white/15 bg-[#08142E]/96 p-5 text-white shadow-[0_28px_68px_-20px_rgba(3,10,24,0.8)] backdrop-blur-2xl"
             >
-              Home
-            </Link>
+              <div className="flex flex-col divide-y divide-white/10">
+                <Link
+                  href="/"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 py-3.5 font-sans text-base font-semibold text-white hover:text-[#D9B55C]"
+                >
+                  <Home className="h-4 w-4 text-[#D9B55C]" />
+                  <span>Home</span>
+                </Link>
 
-            {/* Mobile Services Accordion */}
-            <div className="py-3">
-              <button
-                type="button"
-                onClick={() =>
-                  setMobileExpanded((prev) =>
-                    prev === "services" ? null : "services"
-                  )
-                }
-                className="flex w-full items-center justify-between font-sans text-base font-semibold text-royal-navy"
-              >
-                <span>Services</span>
-                <ChevronDown
-                  className={cn(
-                    "h-4 w-4 transition-transform",
-                    mobileExpanded === "services" && "rotate-180"
-                  )}
-                />
-              </button>
-              {mobileExpanded === "services" && (
-                <ul className="mt-2.5 space-y-1 pl-2">
-                  {SERVICE_MENU.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        className="block rounded-lg px-2 py-2 text-sm font-medium text-charcoal-navy hover:bg-ivory"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            {/* Mobile Destinations Accordion */}
-            <div className="py-3">
-              <button
-                type="button"
-                onClick={() =>
-                  setMobileExpanded((prev) =>
-                    prev === "destinations" ? null : "destinations"
-                  )
-                }
-                className="flex w-full items-center justify-between font-sans text-base font-semibold text-royal-navy"
-              >
-                <span>Destinations</span>
-                <ChevronDown
-                  className={cn(
-                    "h-4 w-4 transition-transform",
-                    mobileExpanded === "destinations" && "rotate-180"
-                  )}
-                />
-              </button>
-              {mobileExpanded === "destinations" && (
-                <div className="mt-2.5 space-y-3 pl-2">
-                  <Link
-                    href="/destinations"
-                    onClick={() => setMobileOpen(false)}
-                    className="block text-xs font-bold text-[#6E4F12] uppercase"
+                {/* Mobile Services Accordion */}
+                <div className="py-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileExpanded((prev) =>
+                        prev === "services" ? null : "services"
+                      )
+                    }
+                    className="flex w-full items-center justify-between font-sans text-base font-semibold text-white"
                   >
-                    View all 21 countries →
-                  </Link>
-                  {DESTINATION_MENU.map((group) => (
-                    <div key={group.group}>
-                      <p className="mb-1 text-[11px] font-semibold text-slate-grey uppercase">
-                        {group.group}
-                      </p>
-                      <div className="grid grid-cols-2 gap-1">
-                        {group.items.map((item) => (
+                    <span className="flex items-center gap-3">
+                      <Briefcase className="h-4 w-4 text-[#D9B55C]" />
+                      <span>Services</span>
+                    </span>
+                    <ChevronDown
+                      className={cn(
+                        "h-4 w-4 text-[#D9B55C] transition-transform",
+                        mobileExpanded === "services" && "rotate-180"
+                      )}
+                    />
+                  </button>
+                  {mobileExpanded === "services" && (
+                    <ul className="mt-2.5 space-y-1 pl-7">
+                      {SERVICE_MENU.map((item) => (
+                        <li key={item.href}>
                           <Link
-                            key={`${group.group}-${item.label}`}
                             href={item.href}
                             onClick={() => setMobileOpen(false)}
-                            className="rounded px-2 py-1 text-sm text-charcoal-navy hover:bg-ivory"
+                            className="block rounded-lg px-2 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-[#D9B55C]"
                           >
                             {item.label}
                           </Link>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
-              )}
-            </div>
 
-            {SITE.navLinks
-              .filter((l) => l.href === "/about" || l.href === "/contact")
-              .map((item) => (
+                {/* Mobile Destinations Accordion */}
+                <div className="py-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileExpanded((prev) =>
+                        prev === "destinations" ? null : "destinations"
+                      )
+                    }
+                    className="flex w-full items-center justify-between font-sans text-base font-semibold text-white"
+                  >
+                    <span className="flex items-center gap-3">
+                      <Globe className="h-4 w-4 text-[#D9B55C]" />
+                      <span>Destinations</span>
+                    </span>
+                    <ChevronDown
+                      className={cn(
+                        "h-4 w-4 text-[#D9B55C] transition-transform",
+                        mobileExpanded === "destinations" && "rotate-180"
+                      )}
+                    />
+                  </button>
+                  {mobileExpanded === "destinations" && (
+                    <div className="mt-2.5 space-y-3 pl-7">
+                      <Link
+                        href="/destinations"
+                        onClick={() => setMobileOpen(false)}
+                        className="block text-xs font-bold tracking-wider text-[#D9B55C] uppercase"
+                      >
+                        View all 21 countries →
+                      </Link>
+                      {DESTINATION_MENU.map((group) => (
+                        <div key={group.group}>
+                          <p className="mb-1 text-[11px] font-semibold text-slate-400 uppercase">
+                            {group.group}
+                          </p>
+                          <div className="grid grid-cols-2 gap-1">
+                            {group.items.map((item) => (
+                              <Link
+                                key={`${group.group}-${item.label}`}
+                                href={item.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="rounded px-2 py-1 text-sm text-slate-200 hover:bg-white/10 hover:text-[#D9B55C]"
+                              >
+                                {item.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {SITE.navLinks
+                  .filter((l) => l.href === "/about" || l.href === "/contact")
+                  .map((item) => {
+                    const Icon = item.href === "/about" ? ShieldCheck : Mail;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center gap-3 py-3.5 font-sans text-base font-semibold text-white hover:text-[#D9B55C]"
+                      >
+                        <Icon className="h-4 w-4 text-[#D9B55C]" />
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
+              </div>
+
+              <div className="mt-5">
                 <Link
-                  key={item.href}
-                  href={item.href}
+                  href="/contact#consultation-form"
                   onClick={() => setMobileOpen(false)}
-                  className="py-3.5 font-sans text-base font-semibold text-royal-navy"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] px-6 py-3.5 font-sans text-sm font-bold text-[#08142E]"
                 >
-                  {item.label}
+                  <span>Book Consultation</span>
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
                 </Link>
-              ))}
-          </div>
-
-          <div className="mt-5">
-            <Link
-              href="/contact#consultation-form"
-              onClick={() => setMobileOpen(false)}
-              className="ev-btn-gold w-full py-3.5 text-sm"
-            >
-              <span>Book Consultation</span>
-              <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
-            </Link>
-          </div>
-        </nav>
-      </div>
-    </>
+              </div>
+            </motion.nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </MotionConfig>
   );
 }

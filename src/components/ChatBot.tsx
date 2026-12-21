@@ -432,7 +432,7 @@ export function ChatBot() {
             setTimeout(() => inputRef.current?.focus(), 400);
           }}
           aria-label="Open Eurovian guidance chat"
-          className="fixed right-5 bottom-5 z-[180] flex items-center gap-2 rounded-full border border-[#B68F43] bg-[#C9A45C] px-4 py-2.5 font-sans text-sm font-bold text-[#030D2C] shadow-[0_8px_28px_-8px_rgba(201,164,92,0.65)] transition-all hover:bg-[#E4C47C] hover:shadow-[0_14px_38px_-10px_rgba(201,164,92,0.75)] active:scale-95 sm:right-6 sm:bottom-6 sm:px-5 sm:py-3"
+          className="fixed right-5 bottom-5 z-[180] flex items-center gap-2 rounded-full border border-[#E8CA7A]/60 bg-[#D9B55C]/92 px-4 py-2.5 font-sans text-sm font-bold text-[#08142E] shadow-[0_10px_30px_-8px_rgba(217,181,92,0.65),inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-md transition-all hover:bg-[#E8CA7A] hover:shadow-[0_14px_38px_-10px_rgba(217,181,92,0.75)] active:scale-95 sm:right-6 sm:bottom-6 sm:px-5 sm:py-3"
           style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
         >
           <MessageCircle className="h-4.5 w-4.5" strokeWidth={2.2} />

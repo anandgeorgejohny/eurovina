@@ -303,6 +303,35 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
+/* Hero & Footer Refractive Glass Utilities */
+.ev-wordmark-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(217, 181, 92, 0.24) 42%,
+    rgba(255, 255, 255, 0.08) 78%,
+    rgba(9, 22, 51, 0.02) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.16))
+    drop-shadow(0 18px 34px rgba(3, 10, 24, 0.55));
+}
+
+.ev-chamfer-card {
+  clip-path: polygon(
+    28px 0%,
+    calc(100% - 28px) 0%,
+    100% 0%,
+    100% calc(100% - 28px),
+    calc(100% - 28px) 100%,
+    0% 100%,
+    0% 28px
+  );
+}
+
 /* Reduced motion compliance */
 @media (prefers-reduced-motion: reduce) {
   html {
