@@ -10,9 +10,11 @@ import {
   CheckCircle2,
   ChevronDown,
   Compass,
+  Flag,
   Globe,
   Mail,
-  MapPin,
+  User,
+  Calendar,
 } from "lucide-react";
 import { assetPath } from "@/lib/site";
 
@@ -22,33 +24,44 @@ const PATHWAYS: {
   key: PathwayKey;
   label: string;
   serviceParam: string;
-  href: string;
 }[] = [
   {
     key: "work",
     label: "Work",
     serviceParam: "Unskilled Work Permits (Employer Tie-Ups)",
-    href: "/services/unskilled-work-permits",
   },
   {
     key: "study",
     label: "Study",
     serviceParam: "Student Visas & University Admissions",
-    href: "/services/student-visas-and-admissions",
   },
   {
     key: "visit",
     label: "Visit",
     serviceParam: "Schengen Visit & Tourist Visas",
-    href: "/services/schengen-visa",
   },
   {
     key: "skilled",
     label: "Skilled",
     serviceParam: "Skilled Worker & EU Blue Card Programs",
-    href: "/services/skilled-worker-programs",
   },
 ];
+
+const AGE_CATEGORIES = ["15-20", "20-30", "30-40", "40-50", "50+"] as const;
+
+const NATIONALITIES = [
+  "India",
+  "Pakistan",
+  "Bangladesh",
+  "Nepal",
+  "Sri Lanka",
+  "Philippines",
+  "Egypt",
+  "Nigeria",
+  "Kenya",
+  "Ghana",
+  "Other",
+] as const;
 
 const QUICK_DESTINATIONS = [
   "Not sure yet",
@@ -59,6 +72,8 @@ const QUICK_DESTINATIONS = [
   "Malta",
   "Portugal",
   "Croatia",
+  "Hungary",
+  "Romania",
   "Schengen Short-Stay",
   "European University Admissions",
 ];
@@ -91,14 +106,19 @@ const ROUTE_CHOICES = [
   },
 ];
 
+const FIELD_CLASS =
+  "h-9.5 w-full rounded-xl border border-white/25 bg-white/[0.08] text-[13.5px] text-white placeholder:text-white/60 backdrop-blur-md outline-none transition-colors focus:border-[#D9B55C] focus:bg-white/[0.13]";
+
 export function HeroExperience() {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 30, active: false });
+  const [spotlight, setSpotlight] = useState({ x: 50, y: 28, active: false });
 
   // Quick Assessment state
   const [pathway, setPathway] = useState<PathwayKey>("skilled");
+  const [fullName, setFullName] = useState("");
+  const [ageGroup, setAgeGroup] = useState<string>("20-30");
+  const [nationality, setNationality] = useState<string>("India");
   const [destination, setDestination] = useState("Germany");
-  const [residency, setResidency] = useState("");
   const [contact, setContact] = useState("");
   const [uaeResident, setUaeResident] = useState(true);
   const [formError, setFormError] = useState("");
@@ -118,6 +138,10 @@ export function HeroExperience() {
   function handleQuickSubmit(e: React.FormEvent) {
     e.preventDefault();
     setFormError("");
+    if (fullName.trim().length < 2) {
+      setFormError("Please enter your name.");
+      return;
+    }
     if (contact.trim().length < 5) {
       setFormError("Please enter a valid email address or WhatsApp number.");
       return;
@@ -126,20 +150,20 @@ export function HeroExperience() {
   }
 
   const mappedDest =
-    destination === "Not sure yet"
-      ? "Advise me on options"
-      : destination;
+    destination === "Not sure yet" ? "Advise me on options" : destination;
 
   const continueHref = `/contact?${new URLSearchParams({
     service: selectedPathway.serviceParam,
     destination: mappedDest,
-    role: `${selectedPathway.label} pathway${residency.trim() ? ` (${residency.trim()})` : ""}${uaeResident ? " — UAE resident" : ""}`,
+    name: fullName.trim(),
+    contact: contact.trim(),
+    role: `${selectedPathway.label} pathway · Name: ${fullName.trim()} · Age: ${ageGroup} · Nationality: ${nationality}${uaeResident ? " · UAE resident" : ""}`,
   }).toString()}#consultation-form`;
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative flex min-h-[86svh] flex-col justify-between overflow-hidden bg-[#08142E] pt-28 pb-10 sm:pt-32 sm:pb-14">
-        {/* Full-bleed background photograph with consistent high-contrast navy scrim */}
+      <section className="relative flex flex-col justify-between overflow-hidden bg-[#08142E] pt-22 pb-8 sm:pt-24 sm:pb-10">
+        {/* Full-bleed background photograph with high-contrast left scrim and clearer right photo for liquid glass */}
         <div className="pointer-events-none absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -149,46 +173,43 @@ export function HeroExperience() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#040A18]/94 via-[#08142E]/84 to-[#08142E]/52"
+            className="absolute inset-0 bg-gradient-to-r from-[#040A18]/92 via-[#08142E]/72 to-[#08142E]/34"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#040A18]/92 via-transparent to-[#040A18]/45"
+            className="absolute inset-0 bg-gradient-to-t from-[#040A18]/86 via-transparent to-[#040A18]/36"
           />
         </div>
 
-        {/* Main Hero Grid */}
-        <div className="ev-container relative z-10 flex w-full flex-1 items-center py-6 sm:py-10">
-          <div className="grid w-full items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
+        {/* Main Hero Grid — tight top spacing directly below floating navbar */}
+        <div className="ev-container relative z-10 w-full py-4 sm:py-6">
+          <div className="grid w-full items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
             {/* Left Column — Copy & Primary Actions */}
             <div className="max-w-2xl">
               <motion.p
-                initial={{ y: 14, opacity: 0 }}
+                initial={{ y: 12, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
                 className="inline-flex items-center gap-2.5 text-[13px] font-semibold tracking-[0.12em] text-[#D9B55C] uppercase"
               >
-                <span
-                  aria-hidden="true"
-                  className="h-px w-6 bg-[#D9B55C]"
-                />
+                <span aria-hidden="true" className="h-px w-6 bg-[#D9B55C]" />
                 <span>European Migration Guidance · For UAE Residents</span>
               </motion.p>
 
               <motion.h1
-                initial={{ y: 18, opacity: 0 }}
+                initial={{ y: 16, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-5 font-sans text-[clamp(2.25rem,4.4vw,3.85rem)] font-bold leading-[1.07] tracking-[-0.025em] text-white"
+                transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-4 font-sans text-[clamp(2.2rem,4.3vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.025em] text-white"
               >
                 A clearer route to work, study or travel in Europe.
               </motion.h1>
 
               <motion.p
-                initial={{ y: 18, opacity: 0 }}
+                initial={{ y: 16, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-6 max-w-[38rem] font-body text-[16px] leading-[1.7] text-[#F1F5F9] sm:text-[18px]"
+                transition={{ duration: 0.55, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-4 max-w-[38rem] font-body text-[16px] leading-[1.68] text-[#F1F5F9] sm:text-[17.5px]"
                 style={{ color: "#F1F5F9" }}
               >
                 Explore employer-backed roles, skilled-worker pathways, Schengen
@@ -198,21 +219,21 @@ export function HeroExperience() {
               </motion.p>
 
               <motion.div
-                initial={{ y: 16, opacity: 0 }}
+                initial={{ y: 14, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.55, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+                transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center"
               >
                 <a
                   href="#route-selector"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#E8CA7A]/60 bg-gradient-to-b from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] px-7 py-3.5 font-sans text-[15px] font-bold text-[#08142E] shadow-[0_14px_34px_-12px_rgba(217,181,92,0.55)] transition-all hover:brightness-105"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#E8CA7A]/60 bg-gradient-to-b from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] px-6 py-3 font-sans text-[15px] font-bold text-[#08142E] shadow-[0_14px_34px_-12px_rgba(217,181,92,0.55)] transition-all hover:brightness-105"
                 >
                   <span>Find my pathway</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
                 </a>
                 <Link
                   href="/services/unskilled-work-permits"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/45 bg-[#08142E]/55 px-7 py-3.5 font-sans text-[15px] font-semibold text-white backdrop-blur-md transition-colors hover:border-[#D9B55C] hover:bg-[#08142E]/80"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/45 bg-[#08142E]/45 px-6 py-3 font-sans text-[15px] font-semibold text-white backdrop-blur-md transition-colors hover:border-[#D9B55C] hover:bg-[#08142E]/75"
                 >
                   <span>Explore work-permit routes</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
@@ -222,95 +243,101 @@ export function HeroExperience() {
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.55, delay: 0.4 }}
-                className="mt-6 text-[13.5px] font-medium leading-relaxed text-[#E2E8F0]"
+                transition={{ duration: 0.5, delay: 0.36 }}
+                className="mt-5 text-[13.5px] font-medium leading-relaxed text-[#E2E8F0]"
               >
                 Independent private consultancy · Clear scope before engagement ·
                 No visa guarantees
               </motion.p>
             </div>
 
-            {/* Right Column — Chamfered Glassy Quick Assessment Box */}
+            {/* Right Column — Compact Transparent Liquid-Glass Quick Assessment Box */}
             <motion.div
-              initial={{ scale: 0.96, y: 20, opacity: 0 }}
+              initial={{ scale: 0.96, y: 16, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
-              transition={{ type: "spring", stiffness: 260, damping: 24, delay: 0.22 }}
-              className="relative mx-auto w-full max-w-[420px] lg:mr-0 lg:ml-auto"
+              transition={{ type: "spring", stiffness: 280, damping: 24, delay: 0.18 }}
+              className="relative mx-auto w-full max-w-[440px] lg:mr-0 lg:ml-auto"
             >
-              {/* Subtle triangular glass accent tabs tucked behind chamfered corners */}
+              {/* Subtle triangular liquid-glass corner tabs behind chamfered cuts */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-1.5 -left-1.5 z-0 h-14 w-14 border-t border-l border-[#D9B55C]/45 bg-[#061024]/70"
+                className="pointer-events-none absolute -top-1.5 -left-1.5 z-0 h-11 w-11 border-t border-l border-[#D9B55C]/65 bg-white/[0.08] backdrop-blur-md"
                 style={{ clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-1.5 -bottom-1.5 z-0 h-14 w-14 border-r border-b border-[#D9B55C]/45 bg-[#061024]/70"
+                className="pointer-events-none absolute -right-1.5 -bottom-1.5 z-0 h-11 w-11 border-r border-b border-[#D9B55C]/65 bg-white/[0.08] backdrop-blur-md"
                 style={{ clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
               />
 
-              {/* Main chamfered frosted-glass card */}
+              {/* Ultra-transparent Liquid-Glass Chamfered Card */}
               <div
                 ref={cardRef}
                 onPointerMove={handlePointerMove}
-                onPointerLeave={() => setSpotlight((s) => ({ ...s, active: false }))}
-                className="relative z-10 overflow-hidden rounded-tr-[28px] rounded-bl-[28px] border border-[#D9B55C]/30 bg-[#061024]/68 p-6 shadow-[0_24px_64px_-20px_rgba(0,0,0,0.65),0_0_48px_rgba(217,181,92,0.12),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-2xl sm:p-7"
+                onPointerLeave={() =>
+                  setSpotlight((s) => ({ ...s, active: false }))
+                }
+                className="relative z-10 overflow-hidden border border-white/30 bg-[linear-gradient(135deg,rgba(255,255,255,0.14)_0%,rgba(6,16,36,0.28)_52%,rgba(217,181,92,0.08)_100%)] p-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55),0_0_38px_rgba(217,181,92,0.14),inset_0_1px_1px_rgba(255,255,255,0.42),inset_0_-1px_0_rgba(217,181,92,0.28)] backdrop-blur-xl backdrop-saturate-150"
                 style={{
                   clipPath:
-                    "polygon(26px 0%, 100% 0%, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0% 100%, 0% 26px)",
+                    "polygon(22px 0%, 100% 0%, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0% 100%, 0% 22px)",
                 }}
               >
-                {/* Pointer-tracking radial gold/ice sheen */}
+                {/* Specular liquid glass top highlight streak */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                />
+                {/* Pointer-tracking liquid refraction sheen */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 transition-opacity duration-300"
                   style={{
                     opacity: spotlight.active ? 1 : 0,
-                    background: `radial-gradient(280px circle at ${spotlight.x}% ${spotlight.y}%, rgba(217,181,92,0.16), rgba(255,255,255,0.04) 45%, transparent 72%)`,
+                    background: `radial-gradient(240px circle at ${spotlight.x}% ${spotlight.y}%, rgba(255,255,255,0.22), rgba(217,181,92,0.12) 42%, transparent 72%)`,
                   }}
                 />
 
                 <div className="relative z-10">
-                  {/* Header */}
-                  <div className="inline-flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.14em] text-[#D9B55C] uppercase">
-                    <span
-                      aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-[#D9B55C] motion-safe:animate-pulse"
-                    />
-                    <span>60-Second Check</span>
+                  {/* Compact Header */}
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="font-sans text-[1.35rem] font-bold leading-tight text-white drop-shadow-[0_1px_6px_rgba(3,10,24,0.65)]">
+                      <span>Quick </span>
+                      <span className="text-[#E8CA7A]">Assessment</span>
+                    </h2>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#D9B55C]/45 bg-[#040A18]/35 px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.1em] text-[#E8CA7A] uppercase backdrop-blur-md">
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-[#D9B55C] motion-safe:animate-pulse"
+                      />
+                      60-Sec Check
+                    </span>
                   </div>
-
-                  <h2 className="mt-2 font-sans text-[1.65rem] font-bold leading-tight text-white">
-                    <span>Quick </span>
-                    <span className="text-[#D9B55C]">Assessment</span>
-                  </h2>
-                  <p className="mt-1 text-[13.5px] text-slate-300/90">
-                    Check your European pathway eligibility from the UAE
-                  </p>
 
                   {submitted ? (
                     <motion.div
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="mt-6 rounded-2xl border border-[#D9B55C]/35 bg-[#0B1B3D]/70 p-5 text-white"
+                      className="mt-4 rounded-2xl border border-[#D9B55C]/40 bg-[#040A18]/50 p-4 text-white backdrop-blur-md"
                     >
-                      <CheckCircle2 className="h-8 w-8 text-[#D9B55C]" strokeWidth={1.7} />
-                      <h3 className="mt-3 font-sans text-lg font-bold text-white">
-                        Ready for your review
+                      <CheckCircle2
+                        className="h-7 w-7 text-[#D9B55C]"
+                        strokeWidth={1.8}
+                      />
+                      <h3 className="mt-2 font-sans text-base font-bold text-white">
+                        Ready, {fullName.trim()}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-200">
-                        We&apos;ve prepared your{" "}
-                        <strong className="text-[#D9B55C]">
+                      <p className="mt-1 text-xs leading-relaxed text-slate-200">
+                        <strong className="text-[#E8CA7A]">
                           {selectedPathway.label}
                         </strong>{" "}
-                        enquiry for <strong>{mappedDest}</strong>. Complete the
-                        brief form on our Contact page to submit it to the
-                        advisory desk.
+                        · {mappedDest} · Age {ageGroup} · {nationality}. Continue
+                        to send this to our advisory desk.
                       </p>
-                      <div className="mt-5 flex flex-col gap-2.5">
+                      <div className="mt-3.5 flex flex-col gap-2">
                         <Link
                           href={continueHref}
-                          className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] font-sans text-sm font-bold text-[#08142E]"
+                          className="group inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] font-sans text-[13.5px] font-bold text-[#08142E]"
                         >
                           <span>Continue to Enquiry Form</span>
                           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -318,126 +345,208 @@ export function HeroExperience() {
                         <button
                           type="button"
                           onClick={() => setSubmitted(false)}
-                          className="text-xs font-medium text-slate-300 underline-offset-4 hover:text-white hover:underline"
+                          className="text-xs font-medium text-white/80 underline-offset-4 hover:text-white hover:underline"
                         >
                           Edit selections
                         </button>
                       </div>
                     </motion.div>
                   ) : (
-                    <form onSubmit={handleQuickSubmit} noValidate className="mt-5 space-y-4">
-                      {/* Segmented Pathway Pills */}
-                      <div>
-                        <span className="mb-1.5 block text-[12.5px] font-medium text-slate-200">
-                          Target pathway
-                        </span>
-                        <div
-                          role="radiogroup"
-                          aria-label="Target pathway"
-                          className="grid grid-cols-4 gap-1 rounded-full border border-white/15 bg-[#040A18]/65 p-1"
-                        >
-                          {PATHWAYS.map((item) => {
-                            const active = pathway === item.key;
-                            return (
-                              <button
-                                key={item.key}
-                                type="button"
-                                role="radio"
-                                aria-checked={active}
-                                onClick={() => setPathway(item.key)}
-                                className={`relative cursor-pointer rounded-full py-2 text-[13px] font-semibold transition-colors ${
-                                  active
-                                    ? "text-[#08142E]"
-                                    : "text-slate-200 hover:text-white"
-                                }`}
-                              >
-                                {active && (
-                                  <motion.span
-                                    layoutId="heroPathwayPill"
-                                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                                    className="absolute inset-0 rounded-full bg-[#D9B55C]"
-                                    aria-hidden="true"
-                                  />
-                                )}
-                                <span className="relative z-10">{item.label}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
+                    <form
+                      onSubmit={handleQuickSubmit}
+                      noValidate
+                      className="mt-3.5 space-y-2.5"
+                    >
+                      {/* Target Pathway Segmented Pills */}
+                      <div
+                        role="radiogroup"
+                        aria-label="Target pathway"
+                        className="grid grid-cols-4 gap-1 rounded-full border border-white/22 bg-white/[0.06] p-0.5 backdrop-blur-md"
+                      >
+                        {PATHWAYS.map((item) => {
+                          const active = pathway === item.key;
+                          return (
+                            <button
+                              key={item.key}
+                              type="button"
+                              role="radio"
+                              aria-checked={active}
+                              onClick={() => setPathway(item.key)}
+                              className={`relative cursor-pointer rounded-full py-1.5 text-[12.5px] font-semibold transition-colors ${
+                                active
+                                  ? "text-[#08142E]"
+                                  : "text-white/90 hover:text-white"
+                              }`}
+                            >
+                              {active && (
+                                <motion.span
+                                  layoutId="heroPathwayPill"
+                                  transition={{
+                                    type: "spring",
+                                    stiffness: 400,
+                                    damping: 32,
+                                  }}
+                                  className="absolute inset-0 rounded-full bg-gradient-to-b from-[#E8CA7A] to-[#D9B55C]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <span className="relative z-10">{item.label}</span>
+                            </button>
+                          );
+                        })}
                       </div>
 
-                      {/* Destination Select */}
-                      <div>
-                        <label
-                          htmlFor="quick-destination"
-                          className="mb-1.5 block text-[12.5px] font-medium text-slate-200"
-                        >
-                          Preferred destination
-                        </label>
-                        <div className="relative">
-                          <Globe
-                            aria-hidden="true"
-                            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#D9B55C]"
-                          />
-                          <select
-                            id="quick-destination"
-                            value={destination}
-                            onChange={(e) => setDestination(e.target.value)}
-                            className="h-11 w-full appearance-none rounded-xl border border-white/15 bg-[#040A18]/70 pr-9 pl-10 text-[15px] text-white outline-none transition-colors focus:border-[#D9B55C]"
+                      {/* Row 1: Name + Age Category */}
+                      <div className="grid grid-cols-[1.35fr_0.95fr] gap-2.5">
+                        <div>
+                          <label
+                            htmlFor="quick-name"
+                            className="mb-1 block text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
                           >
-                            {QUICK_DESTINATIONS.map((dest) => (
-                              <option
-                                key={dest}
-                                value={dest}
-                                className="bg-[#08142E] text-white"
-                              >
-                                {dest}
-                              </option>
-                            ))}
-                          </select>
-                          <ChevronDown
-                            aria-hidden="true"
-                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-slate-300"
-                          />
+                            Full name
+                          </label>
+                          <div className="relative">
+                            <User
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#E8CA7A]"
+                            />
+                            <input
+                              id="quick-name"
+                              type="text"
+                              required
+                              autoComplete="name"
+                              value={fullName}
+                              onChange={(e) => {
+                                setFullName(e.target.value);
+                                if (formError) setFormError("");
+                              }}
+                              placeholder="Your name"
+                              className={`${FIELD_CLASS} pr-3 pl-8.5`}
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="quick-age"
+                            className="mb-1 block text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+                          >
+                            Age group
+                          </label>
+                          <div className="relative">
+                            <Calendar
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#E8CA7A]"
+                            />
+                            <select
+                              id="quick-age"
+                              value={ageGroup}
+                              onChange={(e) => setAgeGroup(e.target.value)}
+                              className={`${FIELD_CLASS} appearance-none pr-7 pl-8`}
+                            >
+                              {AGE_CATEGORIES.map((age) => (
+                                <option
+                                  key={age}
+                                  value={age}
+                                  className="bg-[#08142E] text-white"
+                                >
+                                  {age}
+                                </option>
+                              ))}
+                            </select>
+                            <ChevronDown
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/75"
+                            />
+                          </div>
                         </div>
                       </div>
 
-                      {/* Residency / Nationality */}
-                      <div>
-                        <label
-                          htmlFor="quick-residency"
-                          className="mb-1.5 block text-[12.5px] font-medium text-slate-200"
-                        >
-                          Nationality / current city
-                        </label>
-                        <div className="relative">
-                          <MapPin
-                            aria-hidden="true"
-                            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#D9B55C]"
-                          />
-                          <input
-                            id="quick-residency"
-                            type="text"
-                            value={residency}
-                            onChange={(e) => setResidency(e.target.value)}
-                            placeholder="e.g. Indian · Dubai, UAE"
-                            className="h-11 w-full rounded-xl border border-white/15 bg-[#040A18]/70 pr-4 pl-10 text-[15px] text-white placeholder:text-slate-400 outline-none transition-colors focus:border-[#D9B55C]"
-                          />
+                      {/* Row 2: Nationality + Preferred Destination (Same Line) */}
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <div>
+                          <label
+                            htmlFor="quick-nationality"
+                            className="mb-1 block text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+                          >
+                            Nationality
+                          </label>
+                          <div className="relative">
+                            <Flag
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#E8CA7A]"
+                            />
+                            <select
+                              id="quick-nationality"
+                              value={nationality}
+                              onChange={(e) => setNationality(e.target.value)}
+                              className={`${FIELD_CLASS} appearance-none pr-7 pl-8`}
+                            >
+                              {NATIONALITIES.map((nat) => (
+                                <option
+                                  key={nat}
+                                  value={nat}
+                                  className="bg-[#08142E] text-white"
+                                >
+                                  {nat}
+                                </option>
+                              ))}
+                            </select>
+                            <ChevronDown
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/75"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="quick-destination"
+                            className="mb-1 block text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+                          >
+                            Destination
+                          </label>
+                          <div className="relative">
+                            <Globe
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#E8CA7A]"
+                            />
+                            <select
+                              id="quick-destination"
+                              value={destination}
+                              onChange={(e) => setDestination(e.target.value)}
+                              className={`${FIELD_CLASS} appearance-none pr-7 pl-8`}
+                            >
+                              {QUICK_DESTINATIONS.map((dest) => (
+                                <option
+                                  key={dest}
+                                  value={dest}
+                                  className="bg-[#08142E] text-white"
+                                >
+                                  {dest}
+                                </option>
+                              ))}
+                            </select>
+                            <ChevronDown
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/75"
+                            />
+                          </div>
                         </div>
                       </div>
 
-                      {/* Email or WhatsApp */}
+                      {/* Row 3: Email or WhatsApp */}
                       <div>
                         <label
                           htmlFor="quick-contact"
-                          className="mb-1.5 block text-[12.5px] font-medium text-slate-200"
+                          className="mb-1 block text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
                         >
                           Email or WhatsApp
                         </label>
                         <div className="relative">
                           <Mail
                             aria-hidden="true"
-                            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#D9B55C]"
+                            className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#E8CA7A]"
                           />
                           <input
                             id="quick-contact"
@@ -449,19 +558,23 @@ export function HeroExperience() {
                               if (formError) setFormError("");
                             }}
                             placeholder="name@email.com or +971..."
-                            className="h-11 w-full rounded-xl border border-white/15 bg-[#040A18]/70 pr-4 pl-10 text-[15px] text-white placeholder:text-slate-400 outline-none transition-colors focus:border-[#D9B55C]"
+                            className={`${FIELD_CLASS} pr-3 pl-8.5`}
                           />
                         </div>
-                        {formError && (
-                          <p role="alert" className="mt-1.5 text-xs text-amber-300">
-                            {formError}
-                          </p>
-                        )}
                       </div>
 
-                      {/* Checkbox Row */}
+                      {formError && (
+                        <p
+                          role="alert"
+                          className="text-xs font-medium text-amber-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
+                        >
+                          {formError}
+                        </p>
+                      )}
+
+                      {/* Compact Checkbox Row */}
                       <div className="flex items-center justify-between gap-2 pt-0.5">
-                        <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-slate-200">
+                        <label className="flex cursor-pointer items-center gap-2 text-[12px] text-white/90">
                           <input
                             type="checkbox"
                             checked={uaeResident}
@@ -469,34 +582,31 @@ export function HeroExperience() {
                             className="sr-only"
                           />
                           <span
-                            className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border transition-colors ${
+                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                               uaeResident
                                 ? "border-[#D9B55C] bg-[#D9B55C] text-[#08142E]"
-                                : "border-white/35 bg-transparent"
+                                : "border-white/45 bg-white/10"
                             }`}
                           >
-                            {uaeResident && <Check className="h-3 w-3" strokeWidth={3} />}
+                            {uaeResident && (
+                              <Check className="h-3 w-3" strokeWidth={3} />
+                            )}
                           </span>
-                          <span>Currently residing in UAE</span>
+                          <span>UAE resident</span>
                         </label>
-                        <span className="text-[11.5px] text-slate-300/80">
-                          No guarantees
+                        <span className="text-[11px] text-white/75">
+                          No visa guarantees · No ID scans
                         </span>
                       </div>
 
                       {/* Primary Gold Gradient CTA */}
                       <button
                         type="submit"
-                        className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] font-sans text-[14.5px] font-bold text-[#08142E] shadow-[0_12px_28px_-10px_rgba(217,181,92,0.6)] transition-all hover:brightness-105"
+                        className="group inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] font-sans text-[14px] font-bold text-[#08142E] shadow-[0_10px_26px_-8px_rgba(217,181,92,0.65)] transition-all hover:brightness-105"
                       >
                         <span>Start Free Assessment</span>
                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                       </button>
-
-                      <p className="text-center text-[11.5px] text-slate-300/80">
-                        Private consultancy · 21 European destinations · No ID
-                        scans required
-                      </p>
                     </form>
                   )}
                 </div>
@@ -510,8 +620,8 @@ export function HeroExperience() {
           id="route-selector"
           className="ev-container relative z-10 w-full scroll-mt-24 pt-2"
         >
-          <div className="ev-hero-glass rounded-2xl p-4 sm:p-5">
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="ev-hero-glass rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5">
+            <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
               <span className="inline-flex shrink-0 items-center gap-2 font-sans text-sm font-semibold text-[#D9B55C]">
                 <Compass className="h-4 w-4" aria-hidden="true" />
                 <span>What are you planning?</span>
@@ -525,7 +635,7 @@ export function HeroExperience() {
                   <Link
                     key={choice.href}
                     href={choice.href}
-                    className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-white/25 bg-[#08142E]/78 px-4 py-2 font-sans text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#D9B55C] hover:bg-[#D9B55C] hover:text-[#08142E]"
+                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full border border-white/25 bg-[#08142E]/70 px-3.5 py-1.5 font-sans text-[13.5px] font-medium text-[#F8FAFC] transition-colors hover:border-[#D9B55C] hover:bg-[#D9B55C] hover:text-[#08142E]"
                   >
                     <span className="hidden sm:inline">{choice.label}</span>
                     <span className="sm:hidden">{choice.short}</span>

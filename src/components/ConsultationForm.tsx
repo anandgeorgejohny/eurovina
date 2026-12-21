@@ -32,10 +32,16 @@ function ConsultationFormInner({
   const serviceParam = searchParams.get("service");
   const destinationParam = searchParams.get("destination");
   const roleParam = searchParams.get("role");
+  const nameParam = searchParams.get("name");
+  const contactParam = searchParams.get("contact");
 
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
+  const [fullName, setFullName] = useState(() => nameParam?.trim() || "");
+  const [email, setEmail] = useState(() =>
+    contactParam && contactParam.includes("@") ? contactParam.trim() : ""
+  );
+  const [phone, setPhone] = useState(() =>
+    contactParam && !contactParam.includes("@") ? contactParam.trim() : ""
+  );
   const [service, setService] = useState<string>(() =>
     serviceParam && (ENQUIRY_SERVICES as readonly string[]).includes(serviceParam)
       ? serviceParam
@@ -57,6 +63,16 @@ function ConsultationFormInner({
   );
 
   useEffect(() => {
+    if (nameParam && nameParam.trim().length > 0) {
+      setFullName(nameParam.trim());
+    }
+    if (contactParam && contactParam.trim().length > 0) {
+      if (contactParam.includes("@")) {
+        setEmail(contactParam.trim());
+      } else {
+        setPhone(contactParam.trim());
+      }
+    }
     if (
       serviceParam &&
       (ENQUIRY_SERVICES as readonly string[]).includes(serviceParam)
@@ -74,7 +90,7 @@ function ConsultationFormInner({
         `I am enquiring about the ${roleParam.trim()} pathway and would like an eligibility and timeline assessment.`
       );
     }
-  }, [serviceParam, destinationParam, roleParam]);
+  }, [nameParam, contactParam, serviceParam, destinationParam, roleParam]);
   const [consent, setConsent] = useState(false);
   const [companyWebsite, setCompanyWebsite] = useState(""); // honeypot
 
