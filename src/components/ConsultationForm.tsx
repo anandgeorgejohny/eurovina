@@ -188,12 +188,13 @@ function ConsultationFormInner({
 
   const inputClass = (name: string) =>
     cn(
-      "w-full border bg-white px-4 py-3 text-[15px] text-charcoal-navy placeholder:text-slate-grey/60 transition-colors focus:border-champagne-gold focus:outline-none",
+      "min-h-[48px] w-full border bg-white px-4 py-3 text-base text-charcoal-navy placeholder:text-slate-grey/70 transition-colors focus:border-champagne-gold focus:outline-none",
       fieldErrors[name] ? "border-red-400" : "border-soft-silver"
     );
 
   return (
     <form
+      data-enquiry-form
       onSubmit={handleSubmit}
       noValidate
       className={cn("space-y-5", compact ? "" : "sm:space-y-6")}
@@ -226,9 +227,9 @@ function ConsultationFormInner({
         <div>
           <label
             htmlFor="fullName"
-            className="mb-2 block font-sans text-xs font-semibold tracking-[0.08em] text-royal-navy uppercase"
+            className="mb-2 block font-sans text-sm font-semibold text-royal-navy"
           >
-            Full name *
+            Full name <span className="text-red-700" aria-hidden="true">*</span>
           </label>
           <input
             id="fullName"
@@ -242,16 +243,16 @@ function ConsultationFormInner({
             className={inputClass("fullName")}
           />
           {fieldErrors.fullName && (
-            <p className="mt-1.5 text-xs text-red-700">{fieldErrors.fullName}</p>
+            <p className="mt-1.5 text-sm text-red-700">{fieldErrors.fullName}</p>
           )}
         </div>
 
         <div>
           <label
             htmlFor="email"
-            className="mb-2 block font-sans text-xs font-semibold tracking-[0.08em] text-royal-navy uppercase"
+            className="mb-2 block font-sans text-sm font-semibold text-royal-navy"
           >
-            Email address *
+            Email address <span className="text-red-700" aria-hidden="true">*</span>
           </label>
           <input
             id="email"
@@ -265,7 +266,7 @@ function ConsultationFormInner({
             className={inputClass("email")}
           />
           {fieldErrors.email && (
-            <p className="mt-1.5 text-xs text-red-700">{fieldErrors.email}</p>
+            <p className="mt-1.5 text-sm text-red-700">{fieldErrors.email}</p>
           )}
         </div>
       </div>
@@ -274,9 +275,9 @@ function ConsultationFormInner({
         <div>
           <label
             htmlFor="phone"
-            className="mb-2 block font-sans text-xs font-semibold tracking-[0.08em] text-royal-navy uppercase"
+            className="mb-2 block font-sans text-sm font-semibold text-royal-navy"
           >
-            Phone / WhatsApp *
+            Phone / WhatsApp <span className="text-red-700" aria-hidden="true">*</span>
           </label>
           <input
             id="phone"
@@ -290,14 +291,14 @@ function ConsultationFormInner({
             className={inputClass("phone")}
           />
           {fieldErrors.phone && (
-            <p className="mt-1.5 text-xs text-red-700">{fieldErrors.phone}</p>
+            <p className="mt-1.5 text-sm text-red-700">{fieldErrors.phone}</p>
           )}
         </div>
 
         <div>
           <label
             htmlFor="currentResidence"
-            className="mb-2 block font-sans text-xs font-semibold tracking-[0.08em] text-royal-navy uppercase"
+            className="mb-2 block font-sans text-sm font-semibold text-royal-navy"
           >
             Current residence
           </label>
@@ -317,9 +318,9 @@ function ConsultationFormInner({
         <div>
           <label
             htmlFor="service"
-            className="mb-2 block font-sans text-xs font-semibold tracking-[0.08em] text-royal-navy uppercase"
+            className="mb-2 block font-sans text-sm font-semibold text-royal-navy"
           >
-            Service of interest *
+            Service of interest <span className="text-red-700" aria-hidden="true">*</span>
           </label>
           <div className="relative">
             <select
@@ -346,9 +347,9 @@ function ConsultationFormInner({
         <div>
           <label
             htmlFor="destination"
-            className="mb-2 block font-sans text-xs font-semibold tracking-[0.08em] text-royal-navy uppercase"
+            className="mb-2 block font-sans text-sm font-semibold text-royal-navy"
           >
-            Preferred destination *
+            Preferred destination <span className="text-red-700" aria-hidden="true">*</span>
           </label>
           <div className="relative">
             <select
@@ -376,10 +377,15 @@ function ConsultationFormInner({
       <div>
         <label
           htmlFor="message"
-          className="mb-2 block font-sans text-xs font-semibold tracking-[0.08em] text-royal-navy uppercase"
+          className="mb-2 block font-sans text-sm font-semibold text-royal-navy"
         >
-          Brief overview *
+          Brief overview <span className="text-red-700" aria-hidden="true">*</span>
         </label>
+        <p className="mb-2.5 text-sm leading-relaxed text-slate-grey">
+          Please do not send passport scans, identity documents, or sensitive
+          financial records through this initial form. If a secure document
+          review is needed, an advisor will explain the next step.
+        </p>
         <textarea
           id="message"
           name="message"
@@ -391,12 +397,12 @@ function ConsultationFormInner({
           className={cn(inputClass("message"), "resize-y")}
         />
         {fieldErrors.message && (
-          <p className="mt-1.5 text-xs text-red-700">{fieldErrors.message}</p>
+          <p className="mt-1.5 text-sm text-red-700">{fieldErrors.message}</p>
         )}
       </div>
 
       <div>
-        <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-slate-grey">
+        <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-charcoal-navy/85">
           <input
             type="checkbox"
             checked={consent}
@@ -416,15 +422,15 @@ function ConsultationFormInner({
           </span>
         </label>
         {fieldErrors.consent && (
-          <p className="mt-1.5 text-xs text-red-700">{fieldErrors.consent}</p>
+          <p className="mt-1.5 text-sm text-red-700">{fieldErrors.consent}</p>
         )}
       </div>
 
-      <div className="pt-2">
+      <div className="space-y-2.5 pt-2">
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="ev-btn-primary w-full sm:w-auto disabled:opacity-70"
+          className="ev-btn-primary min-h-[48px] w-full sm:w-auto disabled:opacity-70"
         >
           {status === "submitting" ? (
             <>
@@ -438,6 +444,10 @@ function ConsultationFormInner({
             </>
           )}
         </button>
+        <p className="text-sm text-slate-grey">
+          Our advisory desk reviews enquiries in writing and outlines the scope
+          and next steps before any engagement.
+        </p>
       </div>
     </form>
   );

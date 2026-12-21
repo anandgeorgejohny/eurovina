@@ -107,24 +107,35 @@ export default function ContactPage() {
                     )}
                   </div>
                 ) : (
-                  <p className="mt-4 text-sm leading-relaxed text-slate-grey">
-                    Verified office email, telephone, WhatsApp, and street
-                    address appear here once populated in environment
-                    configuration (`NEXT_PUBLIC_CONTACT_*`). Use the consultation
-                    form alongside to send an enquiry.
-                  </p>
+                  <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-slate-grey">
+                    <p>
+                      Our advisory desk handles initial enquiries in writing so
+                      every applicant receives a clear, documented response
+                      before any engagement begins.
+                    </p>
+                    <p>
+                      Submit the enquiry form on this page with your preferred
+                      destination and pathway. We review enquiries individually
+                      and reply with realistic next steps and eligibility
+                      questions.
+                    </p>
+                    <p className="text-sm font-medium text-royal-navy">
+                      Focus: UAE residents · Other nationalities and locations
+                      are assessed case by case.
+                    </p>
+                  </div>
                 )}
               </div>
 
               <div className="border border-soft-silver bg-ivory p-7">
-                <h3 className="font-sans text-sm font-semibold text-royal-navy">
+                <h3 className="font-sans text-base font-semibold text-royal-navy">
                   Document privacy notice
                 </h3>
-                <p className="mt-2.5 text-xs leading-relaxed text-slate-grey">
-                  Please do not share passport numbers, identity scans, or
-                  sensitive financial records in this initial form. If your
-                  enquiry progresses, an advisor will establish a secure channel
-                  for document review.
+                <p className="mt-2.5 text-sm leading-relaxed text-charcoal-navy/85">
+                  Please do not share passport scans, identity documents, or
+                  sensitive financial records through this initial form. If your
+                  enquiry progresses, an advisor will confirm the next step and
+                  provide a secure channel for any required documents.
                 </p>
               </div>
             </div>
@@ -133,8 +144,9 @@ export default function ContactPage() {
               <h2 className="font-sans text-2xl font-semibold text-royal-navy">
                 Enquiry form
               </h2>
-              <p className="mt-2 text-sm text-slate-grey">
-                Fields marked with * are required.
+              <p className="mt-2 text-base text-slate-grey">
+                Fields marked with * are required. Please include a short
+                non-sensitive summary — do not send passport or ID numbers.
               </p>
               <div className="mt-8">
                 <ConsultationForm />

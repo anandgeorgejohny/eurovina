@@ -15,6 +15,10 @@ export default function OtherVisaConsultationPage() {
   return (
     <ServicePageTemplate
       service={service}
+      eyebrowOverride="Refusal Review · Complex Cases · Route Comparison"
+      headlineOverride="Get a clear review before deciding what to do next."
+      introOverride="If you have received a refusal or are unsure which route fits, we can review the information you choose to share, explain the questions to resolve and outline realistic next steps."
+      primaryCtaLabel="Request a review"
       faqs={[
         {
           q: "Can you review a previous Schengen or national visa refusal letter?",

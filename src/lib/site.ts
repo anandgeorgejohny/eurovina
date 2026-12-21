@@ -10,7 +10,11 @@ export const SITE = {
   tagline: "The Art of Going Beyond",
   description:
     "Direct employer-tied European work permits across ten focus countries, skilled worker & EU Blue Card programmes, Schengen visas, and university admissions guidance from the UAE.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://eurovianmigration.com",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://eurovianmigration.com"),
   contact: {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "",

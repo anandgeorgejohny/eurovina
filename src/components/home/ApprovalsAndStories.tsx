@@ -28,7 +28,7 @@ export function ApprovalsAndStories() {
 
   const [approvalOffset, setApprovalOffset] = useState(0);
   const [storyIdx, setStoryIdx] = useState(0);
-  const [autoTransition, setAutoTransition] = useState(true);
+  const [autoTransition, setAutoTransition] = useState(false);
   const [pausedHover, setPausedHover] = useState(false);
 
   // Smooth rotating window of 5 recent approval rows

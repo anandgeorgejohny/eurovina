@@ -15,6 +15,10 @@ export default function EmploymentVisaPage() {
   return (
     <ServicePageTemplate
       service={service}
+      eyebrowOverride="Have an Employer or Work Authorisation?"
+      headlineOverride="Prepare the visa file and understand the steps after approval."
+      introOverride="For applicants who already have a relevant employer, permit or authorisation. Get a country-specific document-readiness review, consular-file guidance and an arrival checklist for the next stage."
+      primaryCtaLabel="Review my permit and next steps"
       faqs={[
         {
           q: "I already have a European work permit or contract. Can you handle just the visa stage?",

@@ -16,6 +16,10 @@ export default function SkilledWorkerProgramsPage() {
   return (
     <ServicePageTemplate
       service={service}
+      eyebrowOverride="Skilled Worker · EU Blue Card · Country-Specific Routes"
+      headlineOverride="Match your qualifications to a skilled route in Europe."
+      introOverride="Compare pathways based on your occupation, qualifications, work experience, job offer and destination. We help you identify the documents and official requirements to review before preparing an application."
+      primaryCtaLabel="Compare my route options"
       extraSections={[
         {
           heading: "Supported Skilled & Job-Seeker Pathways (12 Countries)",

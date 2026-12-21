@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowDownRight, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Compass } from "lucide-react";
 import { assetPath } from "@/lib/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -16,67 +16,38 @@ const GoldenEagle3D = dynamic(
   { ssr: false }
 );
 
-const NATIONALITY_HIGHLIGHTS = [
-  { label: "India 🇮🇳", key: "india" },
-  { label: "Bangladesh 🇧🇩", key: "bangladesh" },
-  { label: "Pakistan 🇵🇰", key: "pakistan" },
-  { label: "Nepal 🇳🇵", key: "nepal" },
-  { label: "Sri Lanka 🇱🇰", key: "srilanka" },
-  { label: "Philippines 🇵🇭", key: "philippines" },
-];
-
-const NATIONALITY_CYCLE = [
-  { label: "India 🇮🇳", key: "india" },
-  { label: "Bangladesh 🇧🇩", key: "bangladesh" },
-  { label: "Pakistan 🇵🇰", key: "pakistan" },
-  { label: "Nepal 🇳🇵", key: "nepal" },
-  { label: "Sri Lanka 🇱🇰", key: "srilanka" },
-  { label: "Philippines 🇵🇭", key: "philippines" },
-];
-
-const FLOATING_CARDS = [
+const ROUTE_CHOICES = [
   {
-    src: "/images/generated/sa-construction.webp",
-    alt: "South Asian construction professional in Europe",
-    label: "Construction",
-    className: "top-[8%] right-[2%] w-[42%]",
-    delay: 0,
+    label: "Work in an operational role",
+    short: "Operational work",
+    href: "/services/unskilled-work-permits",
   },
   {
-    src: "/images/generated/sa-skilled-engineers.webp",
-    alt: "South Asian skilled engineers collaborating",
-    label: "Engineering",
-    className: "top-[48%] right-[18%] w-[36%]",
-    delay: 1.1,
+    label: "Use my professional qualifications",
+    short: "Skilled route",
+    href: "/services/skilled-worker-programs",
   },
   {
-    src: "/images/generated/sa-hospitality.webp",
-    alt: "South Asian hospitality professional in Europe",
-    label: "Hospitality",
-    className: "top-[28%] right-[0%] w-[32%]",
-    delay: 0.55,
+    label: "Visit Europe",
+    short: "Visit Europe",
+    href: "/services/schengen-visa",
+  },
+  {
+    label: "Study in Europe",
+    short: "Study in Europe",
+    href: "/services/student-visas-and-admissions",
+  },
+  {
+    label: "Help me choose",
+    short: "Help me choose",
+    href: "/services/other-visa-consultation",
   },
 ];
 
 export function HeroExperience() {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
-  const floatRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [scrollProgress, setScrollProgress] = useState(0);
-
-  // Cycling nationality badge
-  const [cycleIdx, setCycleIdx] = useState(0);
-  const [cycleVisible, setCycleVisible] = useState(true);
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCycleVisible(false);
-      setTimeout(() => {
-        setCycleIdx((prev) => (prev + 1) % NATIONALITY_CYCLE.length);
-        setCycleVisible(true);
-      }, 350);
-    }, 2000);
-    return () => clearInterval(interval);
-  }, []);
 
   useGSAP(
     () => {
@@ -86,25 +57,12 @@ export function HeroExperience() {
 
       if (!reduced) {
         gsap.from("[data-hero-reveal]", {
-          y: 20,
+          y: 16,
           opacity: 0,
-          duration: 0.85,
-          stagger: 0.08,
+          duration: 0.7,
+          stagger: 0.06,
           ease: "power3.out",
           clearProps: "transform",
-        });
-
-        // Floating card oscillation
-        floatRefs.current.forEach((el, i) => {
-          if (!el) return;
-          gsap.to(el, {
-            y: "-=14",
-            duration: 3.2 + i * 0.4,
-            ease: "sine.inOut",
-            repeat: -1,
-            yoyo: true,
-            delay: FLOATING_CARDS[i].delay,
-          });
         });
       }
 
@@ -117,8 +75,7 @@ export function HeroExperience() {
           setScrollProgress(self.progress);
           if (!reduced && bgRef.current) {
             gsap.set(bgRef.current, {
-              y: self.progress * 48,
-              scale: 1 + self.progress * 0.04,
+              y: self.progress * 36,
             });
           }
         },
@@ -127,14 +84,12 @@ export function HeroExperience() {
     { scope: sectionRef }
   );
 
-  const activeCycle = NATIONALITY_CYCLE[cycleIdx];
-
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[88svh] items-center overflow-hidden bg-midnight-navy pt-28 pb-16 sm:pt-32 sm:pb-24"
+      className="relative flex min-h-[82svh] flex-col justify-between overflow-hidden bg-midnight-navy pt-28 pb-10 sm:pt-36 sm:pb-14"
     >
-      {/* Full-bleed high-resolution South Asian European professionals background */}
+      {/* Full-bleed background photograph with consistent high-contrast navy scrim */}
       <div
         ref={bgRef}
         className="pointer-events-none absolute inset-0 will-change-transform"
@@ -142,174 +97,135 @@ export function HeroExperience() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={assetPath("/images/generated/hero-south-asian-bg.webp")}
-          alt="South Asian professionals walking along a sunlit European financial boulevard"
+          alt="South Asian professionals walking along a sunlit European boulevard"
           className="h-full w-full object-cover object-[72%_25%]"
         />
-        {/* Crisp left-to-right Royal Navy editorial scrim */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#030D2C]/92 via-[#061747]/76 to-[#061747]/18"
+          className="absolute inset-0 bg-gradient-to-r from-[#030D2C]/95 via-[#061747]/88 to-[#061747]/45"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#030D2C]/70 via-transparent to-[#030D2C]/28"
+          className="absolute inset-0 bg-gradient-to-t from-[#030D2C]/90 via-transparent to-[#030D2C]/40"
         />
       </div>
 
-      {/* Subtle moving champagne light sweep */}
-      <div
-        aria-hidden="true"
-        className="ev-golden-sweep pointer-events-none absolute -top-1/2 -left-1/3 h-[210%] w-[32%] bg-gradient-to-r from-transparent via-[#E4C47C]/16 to-transparent blur-2xl"
-      />
-
-      <div className="ev-container relative z-10 w-full">
-        <div className="grid items-end gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-          {/* Left Column */}
+      {/* Main Hero Grid */}
+      <div className="ev-container relative z-10 w-full flex-1 flex items-center py-6 sm:py-10">
+        <div className="grid w-full items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+          {/* Left Column — Copy & Primary Actions */}
           <div className="max-w-2xl">
-            {/* Cycling nationality badge */}
-            <div
+            <p
               data-hero-reveal
-              className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-soft-gold/50 bg-midnight-navy/60 px-4 py-1.5 backdrop-blur-md"
+              className="inline-flex items-center gap-2.5 text-[13px] font-semibold tracking-[0.12em] text-soft-gold uppercase"
             >
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-champagne-gold animate-pulse"
+                className="h-px w-6 bg-soft-gold"
               />
-              <span
-                className="font-sans text-[12px] font-bold tracking-[0.12em] text-soft-gold transition-opacity duration-300"
-                style={{ opacity: cycleVisible ? 1 : 0 }}
-              >
-                {activeCycle.label}
-              </span>
-              <span className="text-[11px] font-medium text-white/60 tracking-wide">
-                · Your path to Europe
-              </span>
-            </div>
-
-            <div
-              data-hero-reveal
-              className="mb-5 inline-flex items-center gap-3 rounded-full border border-soft-gold/45 bg-midnight-navy/55 px-4 py-1.5 text-[11.5px] font-semibold tracking-[0.16em] text-soft-gold uppercase backdrop-blur-md"
-            >
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-soft-gold"
-              />
-              <span>Eurovian Migration · UAE to Europe</span>
-            </div>
+              <span>European Migration Guidance · For UAE Residents</span>
+            </p>
 
             <h1
               data-hero-reveal
-              className="font-sans text-[clamp(2.25rem,4.4vw,4.35rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgba(3,13,44,0.45)]"
+              className="mt-5 font-sans text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[#F8FAFC]"
             >
-              YOUR AMBITION.
-              <br />
-              <span className="text-soft-gold">BEYOND BORDERS.</span>
+              A clearer route to work, study or travel in Europe.
             </h1>
 
             <p
               data-hero-reveal
-              className="mt-6 max-w-[35rem] font-body text-[16.5px] leading-[1.7] text-white/92 sm:text-[18px]"
+              className="mt-6 max-w-[38rem] font-body text-[16px] leading-[1.7] text-[#F1F5F9] sm:text-[18px]"
+              style={{ color: "#F1F5F9" }}
             >
-              Direct employer-backed unskilled work permits across 10 European
-              countries, flagship skilled worker &amp; EU Blue Card routes,
-              Schengen visas, and European university admissions.
+              Explore employer-backed roles, skilled-worker pathways, Schengen
+              visits and European study options. Eurovian helps you understand
+              the route, prepare your documents and plan the next steps—without
+              promising decisions made by official authorities.
             </p>
-
-            {/* Primary Nationality Focus Strip */}
-            <div
-              data-hero-reveal
-              className="mt-6 flex flex-wrap items-center gap-2"
-            >
-              <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] text-soft-gold uppercase">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                Serving Applicants From:
-              </span>
-              {NATIONALITY_HIGHLIGHTS.map((nation) => (
-                <span
-                  key={nation.key}
-                  className="rounded-full border border-white/28 bg-white/12 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm"
-                >
-                  {nation.label}
-                </span>
-              ))}
-            </div>
 
             <div
               data-hero-reveal
               className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
             >
               <a
-                href="#vacancies"
-                className="ev-btn-gold px-7 py-3.5 text-sm shadow-[0_14px_34px_-12px_rgba(201,164,92,0.6)]"
+                href="#route-selector"
+                className="ev-btn-gold min-h-[48px] px-7 py-3.5 text-[15px] shadow-[0_14px_34px_-12px_rgba(201,164,92,0.5)]"
               >
-                <span>Explore Current Roles</span>
+                <span>Find my pathway</span>
                 <ArrowDownRight className="h-4 w-4" strokeWidth={2.2} />
               </a>
               <Link
-                href="/contact#consultation-form"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/45 bg-white/14 px-7 py-3.5 font-sans text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-soft-gold hover:bg-white/22"
+                href="/services/unskilled-work-permits"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/55 bg-[#061747]/55 px-7 py-3.5 font-sans text-[15px] font-semibold text-white transition-colors hover:border-soft-gold hover:bg-[#061747]/80"
               >
-                <span>Book a Consultation</span>
+                <span>Explore work-permit routes</span>
                 <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
               </Link>
             </div>
 
-            <div
+            <p
               data-hero-reveal
-              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/20 pt-5 text-xs font-medium text-white/85"
+              className="mt-6 text-[13.5px] font-medium leading-relaxed text-[#E2E8F0]"
             >
-              <span className="font-serif text-[1.15rem] italic text-soft-gold">
-                The Art of Going Beyond
-              </span>
-              <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/30 sm:inline-block" />
-              <span>10 Employer Tie-Up Hubs · 12 Skilled Hubs · Schengen &amp; Study</span>
-            </div>
+              Independent private consultancy · Clear scope before engagement ·
+              No visa guarantees
+            </p>
           </div>
 
-          {/* Right Column — Floating Image Cards + Eagle Medallion */}
+          {/* Right Column — Calm Signature Medallion */}
           <div
             data-hero-reveal
             className="hidden justify-end lg:flex"
           >
-            <div className="relative w-full" style={{ minHeight: 480 }}>
-              {/* Floating image cards */}
-              {FLOATING_CARDS.map((card, i) => (
-                <div
-                  key={card.label}
-                  ref={(el) => { floatRefs.current[i] = el; }}
-                  className={`absolute overflow-hidden rounded-2xl border border-white/25 shadow-[0_14px_38px_-12px_rgba(3,13,44,0.55)] ${card.className}`}
-                  style={{ zIndex: 10 - i }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={assetPath(card.src)}
-                    alt={card.alt}
-                    className="h-full w-full object-cover"
-                    style={{ aspectRatio: "4/3" }}
-                  />
-                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#030D2C]/75 to-transparent px-3 pb-2 pt-4">
-                    <span className="text-[11px] font-bold tracking-[0.1em] text-white uppercase">
-                      {card.label}
-                    </span>
-                  </div>
-                </div>
-              ))}
-
-              {/* Eagle medallion card at bottom */}
-              <div className="absolute bottom-0 left-0 z-20 ev-liquid-glass flex flex-col items-center gap-3 rounded-3xl p-5 text-center shadow-[0_28px_64px_-24px_rgba(3,13,44,0.55)]">
-                <div className="h-[120px] w-[120px]">
-                  <GoldenEagle3D scrollProgress={scrollProgress} />
-                </div>
-                <div className="border-t border-royal-navy/15 pt-2.5">
-                  <p className="font-sans text-[11px] font-bold tracking-[0.16em] text-royal-navy uppercase">
-                    Eurovian Signature
-                  </p>
-                  <p className="mt-0.5 text-xs font-medium text-charcoal-navy">
-                    21 European Corridors
-                  </p>
-                </div>
+            <div className="ev-hero-glass flex flex-col items-center gap-4 rounded-3xl p-7 text-center shadow-[0_24px_56px_-24px_rgba(3,13,44,0.65)]">
+              <div className="h-[175px] w-[175px]">
+                <GoldenEagle3D scrollProgress={scrollProgress} />
+              </div>
+              <div className="border-t border-white/15 pt-3.5">
+                <p className="font-sans text-[13px] font-semibold tracking-[0.12em] text-soft-gold uppercase">
+                  Eurovian Migration
+                </p>
+                <p className="mt-1 text-sm text-[#E2E8F0]">
+                  21 European destinations · 4 route families
+                </p>
+                <p className="mt-1 text-xs text-[#CBD5E1]">
+                  For UAE residents · Other applicants reviewed case by case
+                </p>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Route Selector Strip */}
+      <div
+        id="route-selector"
+        className="ev-container relative z-10 w-full scroll-mt-24 pt-4"
+      >
+        <div className="ev-hero-glass rounded-2xl p-4 sm:p-5">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <span className="inline-flex shrink-0 items-center gap-2 font-sans text-sm font-semibold text-soft-gold">
+              <Compass className="h-4 w-4" aria-hidden="true" />
+              <span>What are you planning?</span>
+            </span>
+
+            <nav
+              aria-label="Choose your migration pathway"
+              className="flex flex-wrap gap-2"
+            >
+              {ROUTE_CHOICES.map((choice) => (
+                <Link
+                  key={choice.href}
+                  href={choice.href}
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-white/30 bg-[#061747]/80 px-4 py-2 font-sans text-sm font-medium text-[#F8FAFC] transition-colors hover:border-soft-gold hover:bg-[#C9A45C] hover:text-[#030D2C]"
+                >
+                  <span className="hidden sm:inline">{choice.label}</span>
+                  <span className="sm:hidden">{choice.short}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-80" />
+                </Link>
+              ))}
+            </nav>
           </div>
         </div>
       </div>

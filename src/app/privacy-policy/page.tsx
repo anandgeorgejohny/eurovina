@@ -26,7 +26,7 @@ const SECTIONS = [
   },
   {
     title: "5. Retention and security",
-    body: "We apply reasonable technical and organisational safeguards to protect enquiries and case files. Records are retained only for the period needed to support active engagements and legal obligations, after which they are securely deleted.",
+    body: "We apply reasonable technical and organisational safeguards to protect enquiries and case files. Initial enquiries that do not proceed to a formal engagement are retained only as long as necessary to respond and follow up, after which they are deleted. Active case records are kept for the duration of the engagement and any applicable legal obligation.",
   },
   {
     title: "6. Your rights",
@@ -37,10 +37,10 @@ const SECTIONS = [
     body: "This website does not deploy advertising trackers. If aggregate, privacy-respecting analytics are enabled later, this policy will be updated accordingly.",
   },
   {
-    title: "8. Contact",
+    title: "8. Privacy enquiries & contact",
     body: SITE.contact.email
-      ? `Privacy enquiries may be sent to ${SITE.contact.email}.`
-      : "Privacy enquiries may be submitted via our Contact page once verified office contact details are configured.",
+      ? `Privacy enquiries, access requests, or deletion requests may be sent to ${SITE.contact.email} or submitted through our Contact page enquiry form (select "Advisory & Refusal Consultation" and start your message with "Privacy Enquiry").`
+      : `Privacy enquiries, access requests, or deletion requests may be submitted through our Contact page enquiry form at ${SITE.url}/contact#consultation-form — please start your message with "Privacy Enquiry" and do not attach identity scans.`,
   },
 ];
 

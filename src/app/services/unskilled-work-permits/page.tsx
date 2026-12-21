@@ -16,6 +16,10 @@ export default function UnskilledWorkPermitsPage() {
   return (
     <ServicePageTemplate
       service={service}
+      eyebrowOverride="Employer-Backed Work Routes"
+      headlineOverride="Explore work-permit routes linked to real employer roles."
+      introOverride="For UAE residents considering operational work in Europe. Review the role, employer conditions and permit sequence before you decide whether to enquire."
+      primaryCtaLabel="Check my fit for a role"
       extraSections={[
         {
           heading: "High-Demand Employer Tie-Up Sectors",

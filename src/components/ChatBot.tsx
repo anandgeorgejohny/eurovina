@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import { MessageCircle, X, Send, Loader2 } from "lucide-react";
 
 // ─────────────────────────────────────────────
@@ -265,7 +266,9 @@ function nowTs() {
 // Main component
 // ─────────────────────────────────────────────
 export function ChatBot() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [hideLauncher, setHideLauncher] = useState(false);
   const [lang, setLang] = useState<Lang>("en");
   const [userForcedLang, setUserForcedLang] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -281,6 +284,80 @@ export function ChatBot() {
   const idRef = useRef(2);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const isRtl = lang === "ar" || lang === "ur";
+
+  // Hide floating launcher on /contact or whenever an enquiry form is visible / focused
+  useEffect(() => {
+    if (pathname?.startsWith("/contact")) {
+      setHideLauncher(true);
+      return;
+    }
+
+    const formTargets = Array.from(
+      document.querySelectorAll(
+        "#consultation-form, #service-enquiry, #schengen-enquiry, #enquire, form[data-enquiry-form]"
+      )
+    );
+    const intersecting = new Set<Element>();
+    let formFocused = false;
+
+    const update = () => {
+      setHideLauncher(formFocused || intersecting.size > 0);
+    };
+
+    const observer =
+      typeof IntersectionObserver !== "undefined" && formTargets.length > 0
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  intersecting.add(entry.target);
+                } else {
+                  intersecting.delete(entry.target);
+                }
+              }
+              update();
+            },
+            { threshold: 0.05 }
+          )
+        : null;
+
+    formTargets.forEach((el) => observer?.observe(el));
+
+    const onFocusIn = (e: FocusEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest("form[data-enquiry-form], #consultation-form, #service-enquiry, #schengen-enquiry, #enquire")) {
+        formFocused = true;
+        update();
+      }
+    };
+    const onFocusOut = () => {
+      formFocused = false;
+      update();
+    };
+
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("focusout", onFocusOut);
+    update();
+
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
+    };
+  }, [pathname]);
+
+  // Close chat dialog on Escape
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   // Auto-scroll
   useEffect(() => {
@@ -347,19 +424,19 @@ export function ChatBot() {
 
   return (
     <>
-      {/* Floating button */}
-      {!open && (
+      {/* Floating button — hidden on /contact and whenever an enquiry form is in view */}
+      {!open && !hideLauncher && (
         <button
           onClick={() => {
             setOpen(true);
             setTimeout(() => inputRef.current?.focus(), 400);
           }}
-          aria-label="Open Eurovian AI Chat"
-          className="fixed bottom-6 right-6 z-[200] flex items-center gap-2.5 rounded-full border border-[#B68F43] bg-[#C9A45C] px-5 py-3 font-sans text-[13.5px] font-bold text-[#030D2C] shadow-[0_8px_28px_-8px_rgba(201,164,92,0.65)] transition-all hover:bg-[#E4C47C] hover:shadow-[0_14px_38px_-10px_rgba(201,164,92,0.75)] active:scale-95"
+          aria-label="Open Eurovian guidance chat"
+          className="fixed right-5 bottom-5 z-[180] flex items-center gap-2 rounded-full border border-[#B68F43] bg-[#C9A45C] px-4 py-2.5 font-sans text-sm font-bold text-[#030D2C] shadow-[0_8px_28px_-8px_rgba(201,164,92,0.65)] transition-all hover:bg-[#E4C47C] hover:shadow-[0_14px_38px_-10px_rgba(201,164,92,0.75)] active:scale-95 sm:right-6 sm:bottom-6 sm:px-5 sm:py-3"
           style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
         >
           <MessageCircle className="h-4.5 w-4.5" strokeWidth={2.2} />
-          <span>Chat with Eurovian AI</span>
+          <span className="hidden sm:inline">Ask a question</span>
         </button>
       )}
 
@@ -436,14 +513,17 @@ export function ChatBot() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
+          <div
+            dir={isRtl ? "rtl" : "ltr"}
+            className="flex-1 overflow-y-auto px-4 py-4 space-y-3"
+          >
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-[13.5px] leading-[1.6] shadow-sm
+                  className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-[14.5px] leading-[1.6] shadow-sm
                     ${msg.role === "bot"
                       ? "rounded-tl-sm bg-[#061747] text-white"
                       : "rounded-tr-sm bg-[#FAF8F3] text-[#111C33] border border-[rgba(6,23,71,0.1)]"
@@ -452,7 +532,7 @@ export function ChatBot() {
                 >
                   {msg.text}
                   <div
-                    className={`mt-1 text-[10px] ${msg.role === "bot" ? "text-white/40" : "text-[#334155]/50"}`}
+                    className={`mt-1 text-[11px] ${msg.role === "bot" ? "text-white/60" : "text-[#334155]/70"}`}
                   >
                     {msg.ts}
                   </div>
@@ -488,8 +568,9 @@ export function ChatBot() {
               ref={inputRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask anything about European migration…"
-              className="flex-1 rounded-full border border-[rgba(6,23,71,0.15)] bg-[#F8F9FC] px-4 py-2.5 font-sans text-[13.5px] text-[#111C33] placeholder:text-[#334155]/50 outline-none focus:border-[#C9A45C] focus:ring-2 focus:ring-[#C9A45C]/20"
+              dir={isRtl ? "rtl" : "ltr"}
+              placeholder="Ask about European work, study, or visit routes…"
+              className="flex-1 rounded-full border border-[rgba(6,23,71,0.18)] bg-[#F8F9FC] px-4 py-2.5 font-sans text-base text-[#111C33] placeholder:text-[#334155]/65 outline-none focus:border-[#C9A45C] focus:ring-2 focus:ring-[#C9A45C]/20"
               style={{ fontFamily: "'Inter', sans-serif" }}
             />
             <button

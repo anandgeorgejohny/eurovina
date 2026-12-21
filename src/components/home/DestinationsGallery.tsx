@@ -18,7 +18,9 @@ export function DestinationsGallery() {
   const displayedDestinations = useMemo(() => {
     if (filterTab === "unskilled") return UNSKILLED_DESTINATIONS;
     if (filterTab === "skilled") return SKILLED_DESTINATIONS;
-    return DESTINATIONS;
+    // Curated representative set on the homepage; full 21-country index lives at /destinations
+    const featured = DESTINATIONS.filter((d) => d.featured);
+    return (featured.length >= 6 ? featured : DESTINATIONS).slice(0, 6);
   }, [filterTab]);
 
   return (
@@ -111,8 +113,8 @@ export function DestinationsGallery() {
           </div>
         </div>
 
-        {/* Clean Country Grid — NO fake percentage approval badges */}
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {/* Curated Country Grid */}
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {displayedDestinations.map((dest) => {
             const programs =
               filterTab === "unskilled"
@@ -174,8 +176,18 @@ export function DestinationsGallery() {
           })}
         </div>
 
-        {/* Bottom Advisory Strip */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border border-soft-silver bg-ivory p-6 sm:flex-row sm:items-center sm:px-8">
+        {/* View all destinations + Bottom Advisory Strip */}
+        <div className="mt-10 flex justify-center">
+          <Link
+            href="/destinations"
+            className="ev-btn-secondary min-h-[48px] px-7 py-3 text-sm"
+          >
+            <span>View all {DESTINATIONS.length} destinations</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 border border-soft-silver bg-ivory p-6 sm:flex-row sm:items-center sm:px-8">
           <p className="text-sm text-charcoal-navy/85">
             Planning a short-stay European trip or university admission instead?
             We also assist across all <strong>Schengen Visit Visas</strong> and{" "}

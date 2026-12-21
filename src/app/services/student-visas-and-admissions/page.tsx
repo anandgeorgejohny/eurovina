@@ -15,6 +15,10 @@ export default function StudentVisasPage() {
   return (
     <ServicePageTemplate
       service={service}
+      eyebrowOverride="European University Admissions · Student Visa Preparation"
+      headlineOverride="Plan your European study application from course choice to visa file."
+      introOverride="Compare suitable programmes, understand application requirements and organise your student-visa documents. The right process depends on the institution, course, intake and destination."
+      primaryCtaLabel="Discuss my study plan"
       extraSections={[
         {
           heading: "Admissions & Student Visa Roadmap",

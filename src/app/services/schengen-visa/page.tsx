@@ -172,15 +172,21 @@ export default function SchengenVisaPage() {
           <div>
             <span className="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.2em] text-[#7A5B20] uppercase">
               <span className="h-px w-6 bg-champagne-gold" aria-hidden="true" />
-              Schengen Short-Stay Advisory
+              Short-Stay Schengen Visa Guidance
             </span>
-            <h1 className="mt-4 font-sans text-[clamp(2.2rem,4.3vw,3.85rem)] font-bold leading-[1.06] text-royal-navy">
-              Schengen Visa — Travel Across 29 European Nations
+            <h1 className="mt-4 font-sans text-[clamp(2.15rem,4.2vw,3.5rem)] font-bold leading-[1.08] text-royal-navy">
+              Prepare a Schengen application with a clear, consistent plan.
             </h1>
             <p className="mt-6 max-w-xl text-[16.5px] leading-[1.72] text-slate-grey">
-              One short-stay visa prepared thoroughly—supporting tourism,
-              executive business travel, and family visits across the Schengen
-              Area with clear documentation and official appointment guidance.
+              For UAE residents travelling for tourism, business, or a family
+              visit. We help organise the itinerary and supporting documents
+              around your purpose of travel and the consulate responsible for
+              your application.
+            </p>
+            <p className="mt-4 border-l-2 border-champagne-gold pl-4 text-sm font-medium text-royal-navy">
+              A short-stay Schengen visa is not permission to take local
+              employment. For work or long-term study, use the relevant national
+              route page.
             </p>
 
             <div className="mt-8 grid grid-cols-2 gap-4 border-y border-soft-silver py-5 sm:grid-cols-3">
@@ -188,31 +194,35 @@ export default function SchengenVisaPage() {
                 <p className="font-sans text-lg font-bold text-royal-navy">
                   29 States
                 </p>
-                <p className="text-xs text-slate-grey">Schengen Coverage</p>
+                <p className="text-sm text-slate-grey">Schengen Coverage</p>
               </div>
               <div>
                 <p className="font-sans text-lg font-bold text-royal-navy">
                   90 / 180 Days
                 </p>
-                <p className="text-xs text-slate-grey">Short-Stay Rule</p>
+                <p className="text-sm text-slate-grey">Short-Stay Rule</p>
               </div>
               <div className="col-span-2 sm:col-span-1">
                 <p className="font-sans text-lg font-bold text-royal-navy">
-                  End-to-End
+                  Scope First
                 </p>
-                <p className="text-xs text-slate-grey">Dossier &amp; Appointment</p>
+                <p className="text-sm text-slate-grey">Dossier &amp; Appointment</p>
               </div>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3.5">
-              <a href="#schengen-enquiry" className="ev-btn-primary">
-                <span>Apply for Schengen Visa</span>
+              <a href="#schengen-enquiry" className="ev-btn-primary min-h-[48px]">
+                <span>Review my travel plan</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
-              <Link href="/contact#consultation-form" className="ev-btn-secondary">
-                <span>Book a Consultation</span>
+              <Link href="/contact#consultation-form" className="ev-btn-secondary min-h-[48px]">
+                <span>Open consultation form</span>
               </Link>
             </div>
+            <p className="mt-4 text-xs text-slate-grey">
+              Route information last reviewed: <strong>21 December 2026</strong> ·
+              Confirm current consulate instructions and fees before applying.
+            </p>
           </div>
 
           <VisualFrame

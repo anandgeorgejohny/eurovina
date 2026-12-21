@@ -36,6 +36,7 @@
   --gold-soft: #E4C47C;
   --gold-ink: #6E4F12;
   --ink: #111C33;
+  --hero-text: #F8FAFC;
   --muted: #334155;
   --border: #DDE2EC;
 }
@@ -81,72 +82,68 @@
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 
-/* Liquid Glass Navigation Surface — Fixed Height, Enhanced Refraction */
+/* Restrained Glass Navigation Surface — High Contrast, Low Noise */
 .ev-liquid-glass {
-  background:
-    conic-gradient(
-      from 180deg at 50% 0%,
-      rgba(255, 248, 230, 0.18) 0deg,
-      rgba(255, 255, 255, 0.0) 90deg,
-      rgba(201, 164, 92, 0.10) 180deg,
-      rgba(255, 255, 255, 0.0) 270deg,
-      rgba(255, 248, 230, 0.18) 360deg
-    ),
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(248, 249, 252, 0.58) 50%,
-      rgba(255, 255, 255, 0.68) 100%
-    );
-  backdrop-filter: blur(32px) saturate(220%);
-  -webkit-backdrop-filter: blur(32px) saturate(220%);
-  border: 1px solid rgba(255, 255, 255, 0.90);
+  background: rgba(247, 249, 252, 0.86);
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow:
-    0 18px 46px -22px rgba(6, 23, 71, 0.26),
-    0 4px 12px -4px rgba(6, 23, 71, 0.08),
-    inset 0 1px 2px rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(201, 164, 92, 0.3);
+    0 12px 32px -16px rgba(6, 23, 71, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .ev-liquid-glass-scrolled {
-  background:
-    conic-gradient(
-      from 180deg at 50% 0%,
-      rgba(255, 248, 230, 0.22) 0deg,
-      rgba(255, 255, 255, 0.0) 90deg,
-      rgba(201, 164, 92, 0.13) 180deg,
-      rgba(255, 255, 255, 0.0) 270deg,
-      rgba(255, 248, 230, 0.22) 360deg
-    ),
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.84) 0%,
-      rgba(248, 249, 252, 0.70) 50%,
-      rgba(255, 255, 255, 0.80) 100%
-    );
-  backdrop-filter: blur(32px) saturate(220%);
-  -webkit-backdrop-filter: blur(32px) saturate(220%);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  border: 1px solid rgba(6, 23, 71, 0.1);
   box-shadow:
-    0 22px 54px -22px rgba(6, 23, 71, 0.32),
-    0 6px 18px -6px rgba(6, 23, 71, 0.12),
-    inset 0 1px 2px rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(201, 164, 92, 0.3);
+    0 16px 38px -18px rgba(6, 23, 71, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
-/* Liquid Glass Dropdown Panel */
+@supports not (backdrop-filter: blur(1px)) {
+  .ev-liquid-glass,
+  .ev-liquid-glass-scrolled {
+    background: #F7F9FC;
+  }
+}
+
+/* Dark Hero Glass Accent */
+.ev-hero-glass {
+  background: rgba(3, 13, 44, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .ev-hero-glass {
+    background: rgba(3, 13, 44, 0.88);
+  }
+}
+
+/* Dropdown Panel — Solid High Contrast */
 .ev-liquid-dropdown {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.94) 0%,
-    rgba(248, 249, 252, 0.92) 100%
-  );
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  background: #FFFFFF;
   border: 1px solid rgba(6, 23, 71, 0.12);
-  box-shadow:
-    0 28px 68px -24px rgba(6, 23, 71, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 56px -22px rgba(6, 23, 71, 0.26);
+}
+
+@media (max-width: 768px) {
+  .ev-liquid-glass,
+  .ev-liquid-glass-scrolled,
+  .ev-hero-glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .ev-liquid-glass {
+    background: rgba(255, 255, 255, 0.96);
+  }
+  .ev-hero-glass {
+    background: rgba(3, 13, 44, 0.86);
+  }
 }
 
 /* Subtle architectural grid overlay for empty visual frames */
@@ -212,9 +209,7 @@
 @layer utilities {
   .font-body {
     font-family: var(--font-body);
-    font-size: 16px;
     line-height: 1.65;
-    color: #111C33;
   }
 }
 

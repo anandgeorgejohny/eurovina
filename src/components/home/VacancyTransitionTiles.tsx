@@ -36,7 +36,7 @@ export function VacancyTransitionTiles() {
   const [selectedSector, setSelectedSector] = useState<string>("All Jobs");
   const [selectedCountry, setSelectedCountry] = useState<string>("All");
   const [slideOffset, setSlideOffset] = useState<number>(0);
-  const [autoCycle, setAutoCycle] = useState<boolean>(true);
+  const [autoCycle, setAutoCycle] = useState<boolean>(false);
   const [isInspecting, setIsInspecting] = useState<boolean>(false);
 
   const filteredTiles = useMemo(() => {
@@ -326,12 +326,12 @@ export function VacancyTransitionTiles() {
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-midnight-navy/75 via-midnight-navy/10 to-transparent"
                     />
-                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ivory/95 px-2.5 py-1 text-[10.5px] font-bold tracking-[0.06em] text-royal-navy uppercase shadow-sm">
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ivory/95 px-2.5 py-1 text-[11px] font-semibold text-royal-navy shadow-sm">
                       <span
                         aria-hidden="true"
                         className="h-1.5 w-1.5 rounded-full bg-champagne-gold"
                       />
-                      {tile.badge}
+                      Sample profile · {tile.badge}
                     </span>
 
                     <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 text-xs font-medium text-white">
@@ -355,8 +355,11 @@ export function VacancyTransitionTiles() {
                       {tile.role}
                     </h3>
 
-                    <p className="mt-1.5 font-sans text-[15px] font-semibold text-[#7A5B20]">
-                      € {tile.salaryRange}
+                    <p className="mt-1.5 font-sans text-[15px] font-semibold text-[#6E4F12]">
+                      {tile.salaryRange.replace(/^EUR\s*/i, "€").replace("/mo", " per month")}
+                      <span className="ml-1.5 text-xs font-normal text-slate-grey">
+                        (indicative gross · confirm per offer)
+                      </span>
                     </p>
 
                     {/* Permit + Process Bar (replaces fake discount strikethrough with honest scope) */}
@@ -398,14 +401,14 @@ export function VacancyTransitionTiles() {
                 <div className="flex items-center justify-between gap-3 border-t border-soft-silver px-6 py-4">
                   <Link
                     href={buildEnquiryHref(tile)}
-                    className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-royal-navy transition-colors hover:text-[#7A5B20]"
+                    className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-royal-navy transition-colors hover:text-[#6E4F12]"
                   >
-                    <span>View Position</span>
+                    <span>Check eligibility for this role</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-soft-silver bg-pearl px-2.5 py-1 text-[10.5px] font-medium text-charcoal-navy/80">
-                    <ShieldCheck className="h-3 w-3 text-[#7A5B20]" />
-                    Work Permit Included
+                  <span className="inline-flex items-center gap-1 rounded-full border border-soft-silver bg-pearl px-2.5 py-1 text-[11px] font-medium text-charcoal-navy/80">
+                    <ShieldCheck className="h-3 w-3 text-[#6E4F12]" />
+                    Permit guidance
                   </span>
                 </div>
               </article>
@@ -429,13 +432,19 @@ export function VacancyTransitionTiles() {
           </div>
         )}
 
-        {/* Bottom CTA matching screenshot */}
-        <div className="mt-12 text-center">
+        {/* Note clarifying sample profiles & bottom CTA */}
+        <p className="mt-8 text-center text-sm text-slate-grey">
+          Note: Role profiles above are representative examples across our 10
+          employer-backed corridors. Exact employer identity, pay basis (gross
+          or net), hours, housing terms, and current availability are confirmed
+          in writing for each active opening.
+        </p>
+        <div className="mt-6 text-center">
           <Link
             href="/contact?service=Unskilled+Work+Permits+(Employer+Tie-Ups)#consultation-form"
-            className="ev-btn-gold px-7 py-3.5 text-sm shadow-[0_14px_30px_-14px_rgba(201,164,92,0.55)]"
+            className="ev-btn-gold min-h-[48px] px-7 py-3.5 text-sm shadow-[0_14px_30px_-14px_rgba(201,164,92,0.55)]"
           >
-            <span>Enquire About All Available Positions</span>
+            <span>Enquire About Current Work-Permit Routes</span>
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>

@@ -8,6 +8,11 @@ import type { ENQUIRY_SERVICES } from "@/lib/validation";
 
 interface ServiceDetailProps {
   service: ServiceItem;
+  eyebrowOverride?: string;
+  headlineOverride?: string;
+  introOverride?: string;
+  primaryCtaLabel?: string;
+  lastReviewed?: string;
   extraSections?: {
     heading: string;
     items: { title: string; subtitle?: string; points: string[] }[];
@@ -19,10 +24,15 @@ interface ServiceDetailProps {
 
 export function ServicePageTemplate({
   service,
+  eyebrowOverride,
+  headlineOverride,
+  introOverride,
+  primaryCtaLabel = "Check my eligibility",
+  lastReviewed = "21 December 2026",
   extraSections = [],
   relatedCountries = [],
   faqs = [],
-  servingNote = "Dedicated guidance for UAE residents and applicants from India, Pakistan, Bangladesh, Nepal, Sri Lanka, and worldwide.",
+  servingNote = "Focused on UAE residents. Other nationalities and locations are reviewed case by case.",
 }: ServiceDetailProps) {
   return (
     <>
@@ -49,29 +59,33 @@ export function ServicePageTemplate({
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[0.98fr_1.02fr] lg:gap-16">
             <div>
-              <span className="inline-flex items-center gap-3 text-[11px] font-bold tracking-[0.2em] text-[#6E4F12] uppercase">
+              <span className="inline-flex items-center gap-3 text-[13px] font-semibold tracking-[0.12em] text-[#6E4F12] uppercase">
                 <span className="h-px w-6 bg-champagne-gold" aria-hidden="true" />
-                Service {service.number}
+                {eyebrowOverride || `Service ${service.number}`}
               </span>
-              <h1 className="mt-4 font-sans text-[clamp(2.2rem,4.4vw,3.9rem)] font-bold leading-[1.06] text-royal-navy">
-                {service.title}
+              <h1 className="mt-4 font-sans text-[clamp(2.15rem,4.2vw,3.5rem)] font-bold leading-[1.08] text-royal-navy">
+                {headlineOverride || service.title}
               </h1>
               <p className="mt-5 max-w-xl text-[16.5px] leading-[1.72] text-charcoal-navy">
-                {service.description}
+                {introOverride || service.description}
               </p>
               <p className="mt-4 border-l-2 border-champagne-gold pl-4 text-sm font-medium text-royal-navy">
                 {servingNote}
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3.5">
-                <a href="#service-enquiry" className="ev-btn-primary">
-                  <span>Start Your Assessment</span>
+                <a href="#service-enquiry" className="ev-btn-primary min-h-[48px]">
+                  <span>{primaryCtaLabel}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
-                <Link href="/destinations" className="ev-btn-secondary">
-                  <span>Browse Destinations</span>
-                </Link>
+                <a href="#scope-section" className="ev-btn-secondary min-h-[48px]">
+                  <span>See what is included</span>
+                </a>
               </div>
+              <p className="mt-4 text-xs text-slate-grey">
+                Route information last reviewed: <strong>{lastReviewed}</strong> ·
+                Confirm current official requirements before applying.
+              </p>
             </div>
 
             <VisualFrame
@@ -83,20 +97,36 @@ export function ServicePageTemplate({
         </div>
       </section>
 
-      {/* Core Scope */}
-      <section className="bg-pearl py-20 sm:py-24">
+      {/* Core Scope + Reusable Trust Boundaries */}
+      <section id="scope-section" className="scroll-mt-24 bg-pearl py-20 sm:py-24">
         <div className="ev-container grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           <div>
-            <span className="inline-flex items-center gap-3 text-[11px] font-bold tracking-[0.2em] text-[#6E4F12] uppercase">
+            <span className="inline-flex items-center gap-3 text-[13px] font-semibold tracking-[0.12em] text-[#6E4F12] uppercase">
               <span className="h-px w-6 bg-champagne-gold" aria-hidden="true" />
-              What We Handle
+              What Eurovian Does
             </span>
             <h2 className="mt-3 font-sans text-2xl font-bold text-royal-navy sm:text-3xl">
-              End-to-End Advisory Scope
+              Clear Scope Before Engagement
             </h2>
-            <p className="mt-4 text-[15.5px] leading-relaxed text-slate-grey">
+            <p className="mt-4 text-base leading-relaxed text-slate-grey">
               {service.whoItServes}
             </p>
+            <div className="mt-6 space-y-4 border-t border-soft-silver pt-5 text-sm leading-relaxed text-charcoal-navy/85">
+              <p>
+                <strong className="text-royal-navy">Decision boundary:</strong>{" "}
+                Eurovian Migration is an independent private consultancy. Work
+                permits, visas, residence permissions, and university admissions
+                are decided solely by the relevant employer, institution, or
+                public authority. We cannot guarantee an outcome.
+              </p>
+              <p>
+                <strong className="text-royal-navy">Costs &amp; third parties:</strong>{" "}
+                Before you engage, we set out the consultancy scope and fee in
+                writing. Government charges, translations, attestations,
+                insurance, and other third-party costs are listed separately
+                where they apply.
+              </p>
+            </div>
           </div>
 
           <ul className="grid gap-4 sm:grid-cols-2">
@@ -220,9 +250,10 @@ export function ServicePageTemplate({
             <h2 className="mt-3 font-sans text-2xl font-bold text-royal-navy">
               Enquire About {service.title}
             </h2>
-            <p className="mt-2 text-sm text-charcoal-navy">
-              Share your nationality, current residence, and preferred country.
-              We reply in writing with clear next steps.
+            <p className="mt-2 text-base text-charcoal-navy">
+              Share your current residence, preferred destination, and a brief
+              non-sensitive summary. Do not attach passport scans or identity
+              documents through this initial form.
             </p>
             <div className="mt-7">
               <ConsultationForm
