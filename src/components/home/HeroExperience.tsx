@@ -628,20 +628,6 @@ export function HeroExperience() {
               </div>
             </motion.div>
           </div>
-
-          {/* Full-width straight trust line spanning under both copy and Quick Assessment box */}
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.36 }}
-            className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 rounded-full border border-white/60 bg-white/55 px-6 py-2.5 text-center text-[13.5px] font-semibold text-[#061747] backdrop-blur-md lg:flex-nowrap lg:justify-between lg:px-10"
-          >
-            <span className="whitespace-nowrap">Independent Immigration Consultancy</span>
-            <span aria-hidden="true" className="hidden h-1.5 w-1.5 shrink-0 rounded-full bg-[#B8903B] sm:inline-block" />
-            <span className="whitespace-nowrap">Clear consultation scope</span>
-            <span aria-hidden="true" className="hidden h-1.5 w-1.5 shrink-0 rounded-full bg-[#B8903B] sm:inline-block" />
-            <span className="whitespace-nowrap">No guaranteed visa approvals</span>
-          </motion.div>
         </div>
 
         {/* Bottom Route Selector Strip — Single Line Across Resolutions */}
