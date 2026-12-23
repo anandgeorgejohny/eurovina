@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import {
   DESTINATIONS,
   SKILLED_DESTINATIONS,
@@ -26,9 +27,13 @@ export function DestinationsGallery() {
   return (
     <section
       id="destinations"
-      className="scroll-mt-24 border-t border-soft-silver/70 bg-white py-24 sm:py-32"
+      className="ev-ambient-section-sky relative scroll-mt-24 overflow-hidden border-t border-soft-silver/70 py-24 sm:py-32"
     >
-      <div className="ev-container">
+      <div
+        aria-hidden="true"
+        className="ev-ambient-orb top-16 -right-24 h-80 w-80 bg-[#BFDBFE]/42"
+      />
+      <div className="ev-container relative z-10">
         {/* Heading — Adapted from WHERE WE OPERATE using strictly Eurovian's 21 countries */}
         <div className="flex flex-col justify-between gap-6 border-b border-soft-silver pb-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
@@ -134,7 +139,7 @@ export function DestinationsGallery() {
               <Link
                 key={dest.slug}
                 href={`/destinations/${dest.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-soft-silver bg-pearl/70 p-6 transition-all duration-300 hover:border-champagne-gold/80 hover:bg-white hover:shadow-[0_20px_48px_-28px_rgba(6,23,71,0.18)]"
+                className="ev-glass-card group flex flex-col justify-between rounded-3xl p-6"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
@@ -177,17 +182,20 @@ export function DestinationsGallery() {
         </div>
 
         {/* View all destinations + Bottom Advisory Strip */}
-        <div className="mt-10 flex justify-center">
-          <Link
-            href="/destinations"
-            className="ev-btn-secondary min-h-[48px] px-7 py-3 text-sm"
-          >
-            <span>View all {DESTINATIONS.length} destinations</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
+        <ScrollReveal delayMs={80}>
+          <div className="mt-10 flex justify-center">
+            <Link
+              href="/destinations"
+              className="ev-btn-secondary min-h-[48px] px-7 py-3 text-sm"
+            >
+              <span>View all {DESTINATIONS.length} destinations</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </ScrollReveal>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border border-soft-silver bg-ivory p-6 sm:flex-row sm:items-center sm:px-8">
+        <ScrollReveal delayMs={120}>
+          <div className="ev-glass-card mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:px-8">
           <p className="text-sm text-charcoal-navy/85">
             Planning a short-stay European trip or university admission instead?
             We also assist across all <strong>Schengen Visit Visas</strong> and{" "}
@@ -200,7 +208,8 @@ export function DestinationsGallery() {
             <span>Discuss Your Route</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

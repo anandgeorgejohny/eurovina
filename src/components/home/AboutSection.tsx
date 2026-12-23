@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { VisualFrame } from "@/components/VisualFrame";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import type { ImageBrief } from "@/data/destinations";
 
 const ABOUT_BRIEF: ImageBrief = {
@@ -19,20 +20,33 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-24 border-t border-soft-silver/70 bg-ivory py-24 sm:py-32"
+      className="ev-ambient-section-ivory relative scroll-mt-24 overflow-hidden border-t border-soft-silver/70 py-24 sm:py-32"
     >
-      <div className="ev-container">
+      <div
+        aria-hidden="true"
+        className="ev-ambient-orb top-10 -right-28 h-80 w-80 bg-[#E8CA7A]/22"
+      />
+      <div
+        aria-hidden="true"
+        className="ev-ambient-orb ev-ambient-orb-alt bottom-6 -left-24 h-72 w-72 bg-[#BFDBFE]/38"
+      />
+      <div className="ev-container relative z-10">
         <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 xl:gap-20">
-          <VisualFrame brief={ABOUT_BRIEF} aspectClassName="aspect-[16/11]" />
+          <ScrollReveal>
+            <div className="overflow-hidden rounded-3xl border border-white/80 shadow-[0_24px_60px_-28px_rgba(30,58,95,0.22)]">
+              <VisualFrame brief={ABOUT_BRIEF} aspectClassName="aspect-[16/11]" />
+            </div>
+          </ScrollReveal>
 
-          <div className="max-w-xl">
+          <ScrollReveal delayMs={100} className="max-w-xl">
             <span className="inline-flex items-center gap-3 text-[12px] font-semibold tracking-[0.16em] text-[#5C3F0B] uppercase">
               <span className="h-px w-6 bg-champagne-gold" aria-hidden="true" />
               About Us
             </span>
 
             <h2 className="mt-4 font-sans text-[clamp(1.85rem,3.1vw,2.65rem)] font-bold leading-[1.1] text-royal-navy">
-              Your European Future Deserves More Than a Visa.
+              Your European Future Deserves{" "}
+              <span className="ev-shimmer-accent">More Than a Visa.</span>
             </h2>
 
             <p className="mt-4 font-serif text-[1.35rem] italic leading-[1.4] text-[#5C3F0B]">
@@ -62,7 +76,7 @@ export function AboutSection() {
                 Speak with an advisor
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

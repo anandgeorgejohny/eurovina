@@ -39,6 +39,15 @@
   --hero-text: #F8FAFC;
   --muted: #1E293B;
   --border: #D5DCE8;
+
+  /* Creative Tim-inspired bright steel-blue & champagne atmospheric palette */
+  --steel-blue: #4F6F96;
+  --slate-blue: #6482A8;
+  --sky-tint: #DCEBFA;
+  --mist-grey: #EEF3F8;
+  --champagne-glow: rgba(217, 181, 92, 0.22);
+  --sky-glow: rgba(147, 197, 253, 0.30);
+  --steel-glow: rgba(79, 111, 150, 0.16);
 }
 
 @layer base {
@@ -332,13 +341,175 @@ details > summary::-webkit-details-marker {
   );
 }
 
+/* ==========================================================================
+   Creative Tim-inspired Bright Atmospheric Gradients, Glass & Micro-Motions
+   Palette: Soft Steel Blue, Slate Blue, Light Sky, Misty Blue-Grey & Gold
+   All animations are GPU-friendly (transform/opacity only).
+   ========================================================================== */
+
+@keyframes ev-orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+@keyframes ev-orb-drift-alt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-16px, 12px, 0) scale(1.05);
+  }
+}
+
+.ev-ambient-section-mist {
+  background:
+    radial-gradient(ellipse 60% 52% at 12% 18%, rgba(220, 235, 250, 0.65), transparent 70%),
+    radial-gradient(ellipse 52% 48% at 88% 82%, rgba(235, 224, 196, 0.38), transparent 70%),
+    linear-gradient(180deg, #FFFFFF 0%, #F4F8FC 48%, #FFFFFF 100%);
+}
+
+.ev-ambient-section-sky {
+  background:
+    radial-gradient(ellipse 58% 50% at 86% 14%, rgba(191, 219, 254, 0.42), transparent 68%),
+    radial-gradient(ellipse 46% 44% at 10% 85%, rgba(226, 235, 245, 0.62), transparent 70%),
+    linear-gradient(180deg, #F8FBFF 0%, #EEF4FA 50%, #F7FAFD 100%);
+}
+
+.ev-ambient-section-ivory {
+  background:
+    radial-gradient(ellipse 52% 48% at 84% 22%, rgba(217, 181, 92, 0.14), transparent 68%),
+    radial-gradient(ellipse 54% 46% at 16% 78%, rgba(220, 235, 250, 0.48), transparent 70%),
+    linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 52%, #FAF8F3 100%);
+}
+
+.ev-ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  pointer-events: none;
+  will-change: transform;
+  animation: ev-orb-drift 16s ease-in-out infinite;
+}
+
+.ev-ambient-orb-alt {
+  animation: ev-orb-drift-alt 19s ease-in-out infinite;
+}
+
+/* Creative Tim-inspired subtle architectural grid wash (steel-blue tint) */
+.ev-grid-wash {
+  background-image:
+    linear-gradient(to right, rgba(79, 111, 150, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79, 111, 150, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Subtle metallic steel-to-gold shimmer accent text */
+.ev-shimmer-accent {
+  background: linear-gradient(
+    90deg,
+    #061747 0%,
+    #355C8A 45%,
+    #8F691F 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Frosted Light Glass Card with Refined Hover Elevation & Border Highlight */
+.ev-glass-card {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(244, 248, 252, 0.78) 100%
+  );
+  border: 1px solid rgba(100, 130, 168, 0.2);
+  box-shadow:
+    0 10px 30px -18px rgba(30, 58, 95, 0.16),
+    0 2px 8px -4px rgba(30, 58, 95, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease;
+}
+
+.ev-glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(184, 144, 59, 0.52);
+  box-shadow:
+    0 24px 52px -22px rgba(24, 48, 84, 0.22),
+    0 8px 20px -10px rgba(184, 144, 59, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .ev-glass-card {
+    background: #FFFFFF;
+  }
+}
+
+/* Smooth Image Hover Zoom */
+.ev-img-zoom-wrap {
+  overflow: hidden;
+}
+
+.ev-img-zoom {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.group:hover .ev-img-zoom,
+.ev-glass-card:hover .ev-img-zoom {
+  transform: scale(1.045);
+}
+
+/* Subtle Shimmer Sweep on Interactive Primary Buttons */
+.ev-btn-primary,
+.ev-btn-gold {
+  position: relative;
+  overflow: hidden;
+}
+
+.ev-btn-primary::after,
+.ev-btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ev-btn-primary:hover::after,
+.ev-btn-gold:hover::after {
+  transform: translateX(120%);
+}
+
 /* Reduced motion compliance */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .ev-golden-sweep {
+  .ev-golden-sweep,
+  .ev-ambient-orb,
+  .ev-ambient-orb-alt {
     animation: none;
+  }
+  .ev-golden-sweep {
     opacity: 0.25;
   }
   *,

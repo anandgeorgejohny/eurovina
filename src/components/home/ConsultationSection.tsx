@@ -5,10 +5,11 @@ export function ConsultationSection() {
   return (
     <section
       id="consultation"
-      className="scroll-mt-24 border-t border-soft-silver/70 bg-white py-24 sm:py-32"
+      className="ev-ambient-section-mist relative scroll-mt-24 overflow-hidden border-t border-soft-silver/70 py-24 sm:py-32"
     >
-      <div className="ev-container">
-        <div className="grid gap-12 border border-soft-silver bg-ivory p-7 sm:p-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16 lg:p-16">
+      <div aria-hidden="true" className="ev-grid-wash pointer-events-none absolute inset-0 opacity-60" />
+      <div className="ev-container relative z-10">
+        <div className="ev-glass-card grid gap-12 rounded-3xl p-7 hover:translate-y-0 sm:p-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16 lg:p-16">
           <div className="flex flex-col justify-between">
             <div>
               <span className="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.2em] text-[#7A5B20] uppercase">
