@@ -19,65 +19,45 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-24 border-t border-soft-silver/70 bg-pearl py-24 sm:py-32"
+      className="scroll-mt-24 border-t border-soft-silver/70 bg-ivory py-24 sm:py-32"
     >
       <div className="ev-container">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 xl:gap-20">
-          <VisualFrame brief={ABOUT_BRIEF} aspectClassName="aspect-[5/6]" />
+        <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 xl:gap-20">
+          <VisualFrame brief={ABOUT_BRIEF} aspectClassName="aspect-[16/11]" />
 
           <div className="max-w-xl">
             <span className="inline-flex items-center gap-3 text-[12px] font-semibold tracking-[0.16em] text-[#5C3F0B] uppercase">
               <span className="h-px w-6 bg-champagne-gold" aria-hidden="true" />
-              Our Approach
+              About Us
             </span>
 
-            <h2 className="mt-4 font-sans text-[clamp(1.85rem,3vw,2.75rem)] font-bold leading-[1.08] text-royal-navy">
-              Independent Immigration Consultancy
+            <h2 className="mt-4 font-sans text-[clamp(1.85rem,3.1vw,2.65rem)] font-bold leading-[1.1] text-royal-navy">
+              Your European Future Deserves More Than a Visa.
             </h2>
 
-            <p className="mt-5 text-[16px] leading-[1.75] text-slate-grey">
-              We believe in transparency, professional guidance and informed
-              decision-making. Whether you are planning to build your career,
-              pursue higher education or explore Europe, our team helps you
-              understand your options and take informed steps towards your goals.
+            <p className="mt-4 font-serif text-[1.35rem] italic leading-[1.4] text-[#5C3F0B]">
+              Thoughtful Counsel for Meaningful European Transitions.
             </p>
 
-            <ul className="mt-6 space-y-2.5 text-[15px] text-charcoal-navy">
-              {[
-                "Clear consultation scope and service terms.",
-                "Transparent guidance on eligibility and documentation.",
-                "Structured application preparation and support.",
-                "Realistic expectations and honest communication.",
-                "No guaranteed visa approvals or promises of decisions made by government authorities.",
-              ].map((point) => (
-                <li key={point} className="flex items-start gap-2.5">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-champagne-gold"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-6 font-serif text-lg italic text-royal-navy">
-              Your journey to Europe starts with the right guidance.
-            </p>
-            <p className="mt-1 text-sm font-semibold text-[#5C3F0B]">
-              Eurovian Migration – Guiding Your Next Move.
+            <p className="mt-5 text-[16px] leading-[1.78] text-slate-grey">
+              We offer UAE residents a calmer, clearer, and more principled
+              alternative to conventional high-volume visa agencies. Our focus
+              is exclusively on legitimate European immigration pathways,
+              supported by transparent guidance, personalised attention, and a
+              commitment to integrity.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-6 border-t border-soft-silver pt-7">
+            <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-soft-silver pt-6">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 border-b border-royal-navy pb-1 font-sans text-sm font-medium text-royal-navy transition-colors hover:border-champagne-gold hover:text-[#7A5B20]"
+                className="inline-flex items-center gap-2 border-b border-royal-navy pb-1 font-sans text-sm font-semibold text-royal-navy transition-colors hover:border-champagne-gold hover:text-[#5C3F0B]"
               >
-                <span>Read more about our approach</span>
+                <span>Read more about us</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href="/contact#consultation-form"
-                className="text-sm text-slate-grey transition-colors hover:text-royal-navy"
+                className="text-sm font-medium text-slate-grey transition-colors hover:text-royal-navy"
               >
                 Speak with an advisor
               </Link>

@@ -27,7 +27,7 @@ import { cn } from "@/lib/cn";
 
 gsap.registerPlugin(useGSAP);
 
-const CARDS_PER_SLIDE = 6;
+const CARDS_PER_SLIDE = 3;
 
 export function VacancyTransitionTiles() {
   const sectionRef = useRef<HTMLElement>(null);

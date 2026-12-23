@@ -52,13 +52,18 @@ export default function AboutPage() {
             <span className="h-px w-6 bg-champagne-gold" aria-hidden="true" />
             About Eurovian Migration
           </span>
-          <h1 className="mt-4 max-w-4xl font-sans text-[clamp(2.4rem,4.6vw,4.1rem)] font-bold leading-[1.04] text-royal-navy">
-            Thoughtful counsel for meaningful European transitions.
+          <h1 className="mt-4 max-w-4xl font-sans text-[clamp(2.3rem,4.4vw,3.9rem)] font-bold leading-[1.06] text-royal-navy">
+            Your European Future Deserves More Than a Visa.
           </h1>
-          <p className="mt-6 max-w-2xl text-[17px] leading-[1.72] text-slate-grey">
-            We exist to give UAE residents a calmer, clearer, and more
-            principled alternative to high-volume visa agencies—focused
-            exclusively on legitimate European pathways.
+          <p className="mt-4 font-serif text-[1.45rem] italic text-[#5C3F0B]">
+            Thoughtful Counsel for Meaningful European Transitions.
+          </p>
+          <p className="mt-5 max-w-2xl text-[17px] leading-[1.75] text-slate-grey">
+            We offer UAE residents a calmer, clearer, and more principled
+            alternative to conventional high-volume visa agencies. Our focus is
+            exclusively on legitimate European immigration pathways, supported
+            by transparent guidance, personalised attention, and a commitment to
+            integrity.
           </p>
 
           <div className="mt-14">
