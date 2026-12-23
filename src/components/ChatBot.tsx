@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { MessageCircle, X, Send, Loader2 } from "lucide-react";
+import { SITE } from "@/lib/site";
 
 // ─────────────────────────────────────────────
 // Types
@@ -424,20 +425,67 @@ export function ChatBot() {
 
   return (
     <>
-      {/* Floating button — hidden on /contact and whenever an enquiry form is in view */}
+      {/* Stacked Floating WhatsApp + Chat Icon Buttons (hidden on /contact & while forms are visible) */}
       {!open && !hideLauncher && (
-        <button
-          onClick={() => {
-            setOpen(true);
-            setTimeout(() => inputRef.current?.focus(), 400);
-          }}
-          aria-label="Open Eurovian guidance chat"
-          className="fixed right-5 bottom-5 z-[180] flex items-center gap-2 rounded-full border border-[#E8CA7A]/60 bg-[#D9B55C]/92 px-4 py-2.5 font-sans text-sm font-bold text-[#08142E] shadow-[0_10px_30px_-8px_rgba(217,181,92,0.65),inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-md transition-all hover:bg-[#E8CA7A] hover:shadow-[0_14px_38px_-10px_rgba(217,181,92,0.75)] active:scale-95 sm:right-6 sm:bottom-6 sm:px-5 sm:py-3"
-          style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-        >
-          <MessageCircle className="h-4.5 w-4.5" strokeWidth={2.2} />
-          <span className="hidden sm:inline">Ask a question</span>
-        </button>
+        <div className="fixed right-5 bottom-5 z-[180] flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
+          {/* WhatsApp Icon Button — Positioned Above Chat */}
+          <a
+            href={
+              SITE.contact.whatsapp
+                ? `https://wa.me/${SITE.contact.whatsapp}?text=${encodeURIComponent(
+                    "Hello Eurovian Migration, I would like guidance on a European pathway."
+                  )}`
+                : "/contact#consultation-form"
+            }
+            target={SITE.contact.whatsapp ? "_blank" : undefined}
+            rel={SITE.contact.whatsapp ? "noopener noreferrer" : undefined}
+            aria-label="Contact Eurovian Migration on WhatsApp"
+            className="group relative flex h-13 w-13 items-center justify-center rounded-full border border-white/50 bg-[#25D366] text-white shadow-[0_10px_28px_-6px_rgba(37,211,102,0.75)] transition-all duration-300 hover:scale-110 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(37,211,102,0.9)] active:scale-95"
+          >
+            {/* Expanding hover tooltip */}
+            <span className="pointer-events-none absolute right-[calc(100%+10px)] whitespace-nowrap rounded-full border border-white/25 bg-[#061747]/92 px-3 py-1.5 font-sans text-xs font-semibold text-white opacity-0 shadow-lg backdrop-blur-md transition-all duration-200 translate-x-2 group-hover:translate-x-0 group-hover:opacity-100">
+              WhatsApp Us
+            </span>
+            {/* Ambient pulse ring */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#25D366]/70 motion-safe:animate-ping"
+            />
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              className="relative z-10 h-6.5 w-6.5 transition-transform duration-300 group-hover:rotate-6"
+              aria-hidden="true"
+            >
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z" />
+            </svg>
+          </a>
+
+          {/* Animated Chat Icon Button */}
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(true);
+              setTimeout(() => inputRef.current?.focus(), 400);
+            }}
+            aria-label="Open Eurovian guidance chat"
+            className="group relative flex h-13 w-13 cursor-pointer items-center justify-center rounded-full border border-[#E8CA7A]/80 bg-gradient-to-br from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] text-[#08142E] shadow-[0_10px_30px_-6px_rgba(217,181,92,0.85),inset_0_1px_1px_rgba(255,255,255,0.6)] backdrop-blur-md transition-all duration-300 hover:scale-110 hover:-translate-y-0.5 hover:shadow-[0_14px_38px_-6px_rgba(217,181,92,0.95)] active:scale-95"
+          >
+            {/* Expanding hover tooltip */}
+            <span className="pointer-events-none absolute right-[calc(100%+10px)] whitespace-nowrap rounded-full border border-white/25 bg-[#061747]/92 px-3 py-1.5 font-sans text-xs font-semibold text-white opacity-0 shadow-lg backdrop-blur-md transition-all duration-200 translate-x-2 group-hover:translate-x-0 group-hover:opacity-100">
+              Ask Eurovian AI
+            </span>
+            {/* Subtle glowing halo pulse */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#E8CA7A]/75 motion-safe:animate-pulse"
+            />
+            <MessageCircle
+              className="relative z-10 h-6 w-6 transition-transform duration-300 group-hover:-rotate-12"
+              strokeWidth={2.2}
+            />
+          </button>
+        </div>
       )}
 
       {/* Chat window */}

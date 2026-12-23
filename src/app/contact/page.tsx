@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ConsultationForm } from "@/components/ConsultationForm";
-import { SITE, hasAnyVerifiedContact } from "@/lib/site";
+import { assetPath, SITE, hasAnyVerifiedContact } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact & Consultation",
@@ -14,20 +14,37 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="border-b border-soft-silver bg-white pt-32 pb-16 sm:pt-40 sm:pb-24">
-        <div className="ev-container">
-          <span className="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.2em] text-[#7A5B20] uppercase">
-            <span className="h-px w-6 bg-champagne-gold" aria-hidden="true" />
-            Contact
-          </span>
-          <h1 className="mt-4 max-w-3xl font-sans text-[clamp(2.4rem,4.6vw,4.1rem)] font-bold leading-[1.04] text-royal-navy">
-            Book a consultation.
-          </h1>
-          <p className="mt-6 max-w-2xl text-[17px] leading-[1.7] text-slate-grey">
-            Tell us about your intended destination and timeline. Our advisory
-            desk reviews each enquiry individually and follows up with clear
-            next steps.
-          </p>
+      <section className="relative overflow-hidden border-b border-soft-silver bg-white pt-32 pb-16 sm:pt-36 sm:pb-20">
+        <div className="ev-container grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+          <div>
+            <span className="inline-flex items-center gap-3 text-[12px] font-semibold tracking-[0.16em] text-[#7A5B20] uppercase">
+              <span className="h-px w-6 bg-champagne-gold" aria-hidden="true" />
+              Contact
+            </span>
+            <h1 className="mt-4 max-w-3xl font-sans text-[clamp(2.4rem,4.6vw,4.1rem)] font-bold leading-[1.04] text-royal-navy">
+              Book a consultation.
+            </h1>
+            <p className="mt-6 max-w-2xl text-[17px] leading-[1.7] text-slate-grey">
+              Tell us about your intended destination and timeline. Our advisory
+              desk reviews each enquiry individually and follows up with clear
+              next steps.
+            </p>
+          </div>
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-soft-silver bg-ivory shadow-[0_24px_56px_-30px_rgba(6,23,71,0.2)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={assetPath("/images/imported/dubai-skyline-dusk.jpg")}
+              alt="Dubai skyline at dusk representing UAE residents planning European migration"
+              className="h-full w-full object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight-navy/35 via-transparent to-transparent"
+            />
+            <span className="absolute bottom-3.5 left-3.5 rounded-full border border-white/30 bg-midnight-navy/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
+              UAE Residents → Europe
+            </span>
+          </div>
         </div>
       </section>
 

@@ -12,6 +12,7 @@ import {
   ArrowUpRight,
   Briefcase,
   ChevronDown,
+  FileSearch,
   Globe,
   Home,
   Mail,
@@ -90,7 +91,7 @@ const DESTINATION_MENU = [
   },
 ];
 
-type TabId = "home" | "destinations" | "services" | "about" | "contact";
+type TabId = "home" | "destinations" | "services" | "track" | "about" | "contact";
 
 const NAV_TABS: {
   id: TabId;
@@ -114,6 +115,7 @@ const NAV_TABS: {
     icon: Briefcase,
     hasDropdown: "services",
   },
+  { id: "track", label: "Track Status", href: "/track-status", icon: FileSearch },
   { id: "about", label: "About", href: "/about", icon: ShieldCheck },
   { id: "contact", label: "Contact", href: "/contact", icon: Mail },
 ];
@@ -135,11 +137,13 @@ export function Navbar() {
     ? "destinations"
     : pathname.startsWith("/services")
       ? "services"
-      : pathname.startsWith("/about")
-        ? "about"
-        : pathname.startsWith("/contact")
-          ? "contact"
-          : "home";
+      : pathname.startsWith("/track-status")
+        ? "track"
+        : pathname.startsWith("/about")
+          ? "about"
+          : pathname.startsWith("/contact")
+            ? "contact"
+            : "home";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
@@ -574,6 +578,15 @@ export function Navbar() {
                     </div>
                   )}
                 </div>
+
+                <Link
+                  href="/track-status"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 py-3.5 font-sans text-base font-semibold text-white hover:text-[#D9B55C]"
+                >
+                  <FileSearch className="h-4 w-4 text-[#D9B55C]" />
+                  <span>Track Status</span>
+                </Link>
 
                 {SITE.navLinks
                   .filter((l) => l.href === "/about" || l.href === "/contact")

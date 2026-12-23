@@ -100,14 +100,14 @@ const ROUTE_CHOICES = [
     href: "/services/student-visas-and-admissions",
   },
   {
-    label: "Help me choose",
-    short: "Help me choose",
-    href: "/services/other-visa-consultation",
+    label: "Track my application",
+    short: "Track status",
+    href: "/track-status",
   },
 ];
 
 const FIELD_CLASS =
-  "h-9.5 w-full rounded-xl border border-white/25 bg-white/[0.08] text-[13.5px] text-white placeholder:text-white/60 backdrop-blur-md outline-none transition-colors focus:border-[#D9B55C] focus:bg-white/[0.13]";
+  "h-9.5 w-full rounded-xl border border-[#061747]/15 bg-white/70 text-[13.5px] font-medium text-[#061747] placeholder:text-[#475569]/75 backdrop-blur-md outline-none transition-colors focus:border-[#B8903B] focus:bg-white/95";
 
 export function HeroExperience() {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -162,8 +162,8 @@ export function HeroExperience() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative flex flex-col justify-between overflow-hidden bg-[#08142E] pt-22 pb-8 sm:pt-24 sm:pb-10">
-        {/* Full-bleed background photograph with high-contrast left scrim and clearer right photo for liquid glass */}
+      <section className="relative flex flex-col justify-between overflow-hidden bg-[#F8F9FC] pt-22 pb-8 sm:pt-24 sm:pb-10">
+        {/* Full-bleed background photograph with light / white editorial shade */}
         <div className="pointer-events-none absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -173,26 +173,26 @@ export function HeroExperience() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#040A18]/92 via-[#08142E]/72 to-[#08142E]/34"
+            className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/82 to-white/38"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#040A18]/86 via-transparent to-[#040A18]/36"
+            className="absolute inset-0 bg-gradient-to-t from-white/88 via-white/10 to-white/52"
           />
         </div>
 
         {/* Main Hero Grid — tight top spacing directly below floating navbar */}
         <div className="ev-container relative z-10 w-full py-4 sm:py-6">
           <div className="grid w-full items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
-            {/* Left Column — Copy & Primary Actions */}
+            {/* Left Column — High-Contrast Navy Copy on Light White Shade */}
             <div className="max-w-2xl">
               <motion.p
                 initial={{ y: 12, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-flex items-center gap-2.5 text-[13px] font-semibold tracking-[0.12em] text-[#D9B55C] uppercase"
+                className="inline-flex items-center gap-2.5 text-[13px] font-semibold tracking-[0.12em] text-[#7A5B20] uppercase"
               >
-                <span aria-hidden="true" className="h-px w-6 bg-[#D9B55C]" />
+                <span aria-hidden="true" className="h-px w-6 bg-[#B8903B]" />
                 <span>European Migration Guidance · For UAE Residents</span>
               </motion.p>
 
@@ -200,7 +200,7 @@ export function HeroExperience() {
                 initial={{ y: 16, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-4 font-sans text-[clamp(2.2rem,4.3vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.025em] text-white"
+                className="mt-4 font-sans text-[clamp(2.2rem,4.3vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#061747]"
               >
                 A clearer route to work, study or travel in Europe.
               </motion.h1>
@@ -209,8 +209,7 @@ export function HeroExperience() {
                 initial={{ y: 16, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.55, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-4 max-w-[38rem] font-body text-[16px] leading-[1.68] text-[#F1F5F9] sm:text-[17.5px]"
-                style={{ color: "#F1F5F9" }}
+                className="mt-4 max-w-[38rem] font-body text-[16px] leading-[1.68] text-[#1E293B] sm:text-[17.5px]"
               >
                 Explore employer-backed roles, skilled-worker pathways, Schengen
                 visits and European study options. Eurovian helps you understand
@@ -226,14 +225,14 @@ export function HeroExperience() {
               >
                 <a
                   href="#route-selector"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#E8CA7A]/60 bg-gradient-to-b from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] px-6 py-3 font-sans text-[15px] font-bold text-[#08142E] shadow-[0_14px_34px_-12px_rgba(217,181,92,0.55)] transition-all hover:brightness-105"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#B8903B]/70 bg-gradient-to-b from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] px-6 py-3 font-sans text-[15px] font-bold text-[#08142E] shadow-[0_14px_30px_-12px_rgba(184,144,59,0.5)] transition-all hover:brightness-105"
                 >
                   <span>Find my pathway</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
                 </a>
                 <Link
                   href="/services/unskilled-work-permits"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/45 bg-[#08142E]/45 px-6 py-3 font-sans text-[15px] font-semibold text-white backdrop-blur-md transition-colors hover:border-[#D9B55C] hover:bg-[#08142E]/75"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#061747]/25 bg-white/80 px-6 py-3 font-sans text-[15px] font-semibold text-[#061747] backdrop-blur-md transition-colors hover:border-[#B8903B] hover:bg-white"
                 >
                   <span>Explore work-permit routes</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
@@ -244,14 +243,14 @@ export function HeroExperience() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.36 }}
-                className="mt-5 text-[13.5px] font-medium leading-relaxed text-[#E2E8F0]"
+                className="mt-5 text-[13.5px] font-medium leading-relaxed text-[#334155]"
               >
                 Independent private consultancy · Clear scope before engagement ·
                 No visa guarantees
               </motion.p>
             </div>
 
-            {/* Right Column — Compact Transparent Liquid-Glass Quick Assessment Box */}
+            {/* Right Column — Compact Light Transparent Liquid-Glass Quick Assessment Box */}
             <motion.div
               initial={{ scale: 0.96, y: 16, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
@@ -261,23 +260,23 @@ export function HeroExperience() {
               {/* Subtle triangular liquid-glass corner tabs behind chamfered cuts */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-1.5 -left-1.5 z-0 h-11 w-11 border-t border-l border-[#D9B55C]/65 bg-white/[0.08] backdrop-blur-md"
+                className="pointer-events-none absolute -top-1.5 -left-1.5 z-0 h-11 w-11 border-t border-l border-[#B8903B]/65 bg-white/50 backdrop-blur-md"
                 style={{ clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-1.5 -bottom-1.5 z-0 h-11 w-11 border-r border-b border-[#D9B55C]/65 bg-white/[0.08] backdrop-blur-md"
+                className="pointer-events-none absolute -right-1.5 -bottom-1.5 z-0 h-11 w-11 border-r border-b border-[#B8903B]/65 bg-white/50 backdrop-blur-md"
                 style={{ clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
               />
 
-              {/* Ultra-transparent Liquid-Glass Chamfered Card */}
+              {/* Ultra-transparent Light Liquid-Glass Chamfered Card */}
               <div
                 ref={cardRef}
                 onPointerMove={handlePointerMove}
                 onPointerLeave={() =>
                   setSpotlight((s) => ({ ...s, active: false }))
                 }
-                className="relative z-10 overflow-hidden border border-white/30 bg-[linear-gradient(135deg,rgba(255,255,255,0.14)_0%,rgba(6,16,36,0.28)_52%,rgba(217,181,92,0.08)_100%)] p-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55),0_0_38px_rgba(217,181,92,0.14),inset_0_1px_1px_rgba(255,255,255,0.42),inset_0_-1px_0_rgba(217,181,92,0.28)] backdrop-blur-xl backdrop-saturate-150"
+                className="relative z-10 overflow-hidden border border-white/80 bg-[linear-gradient(135deg,rgba(255,255,255,0.68)_0%,rgba(248,249,252,0.46)_52%,rgba(217,181,92,0.12)_100%)] p-5 shadow-[0_24px_60px_-22px_rgba(6,23,71,0.24),inset_0_1px_2px_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(184,144,59,0.25)] backdrop-blur-xl backdrop-saturate-150"
                 style={{
                   clipPath:
                     "polygon(22px 0%, 100% 0%, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0% 100%, 0% 22px)",
@@ -286,7 +285,7 @@ export function HeroExperience() {
                 {/* Specular liquid glass top highlight streak */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
                 />
                 {/* Pointer-tracking liquid refraction sheen */}
                 <div
@@ -294,21 +293,21 @@ export function HeroExperience() {
                   className="pointer-events-none absolute inset-0 transition-opacity duration-300"
                   style={{
                     opacity: spotlight.active ? 1 : 0,
-                    background: `radial-gradient(240px circle at ${spotlight.x}% ${spotlight.y}%, rgba(255,255,255,0.22), rgba(217,181,92,0.12) 42%, transparent 72%)`,
+                    background: `radial-gradient(240px circle at ${spotlight.x}% ${spotlight.y}%, rgba(255,255,255,0.55), rgba(217,181,92,0.16) 42%, transparent 72%)`,
                   }}
                 />
 
                 <div className="relative z-10">
                   {/* Compact Header */}
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="font-sans text-[1.35rem] font-bold leading-tight text-white drop-shadow-[0_1px_6px_rgba(3,10,24,0.65)]">
+                    <h2 className="font-sans text-[1.35rem] font-bold leading-tight text-[#061747]">
                       <span>Quick </span>
-                      <span className="text-[#E8CA7A]">Assessment</span>
+                      <span className="text-[#8F691F]">Assessment</span>
                     </h2>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#D9B55C]/45 bg-[#040A18]/35 px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.1em] text-[#E8CA7A] uppercase backdrop-blur-md">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#B8903B]/45 bg-white/75 px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.1em] text-[#7A5B20] uppercase backdrop-blur-md">
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-[#D9B55C] motion-safe:animate-pulse"
+                        className="h-1.5 w-1.5 rounded-full bg-[#B8903B] motion-safe:animate-pulse"
                       />
                       60-Sec Check
                     </span>
@@ -318,17 +317,17 @@ export function HeroExperience() {
                     <motion.div
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="mt-4 rounded-2xl border border-[#D9B55C]/40 bg-[#040A18]/50 p-4 text-white backdrop-blur-md"
+                      className="mt-4 rounded-2xl border border-[#B8903B]/40 bg-white/80 p-4 text-[#061747] backdrop-blur-md"
                     >
                       <CheckCircle2
-                        className="h-7 w-7 text-[#D9B55C]"
+                        className="h-7 w-7 text-[#8F691F]"
                         strokeWidth={1.8}
                       />
-                      <h3 className="mt-2 font-sans text-base font-bold text-white">
+                      <h3 className="mt-2 font-sans text-base font-bold text-[#061747]">
                         Ready, {fullName.trim()}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-200">
-                        <strong className="text-[#E8CA7A]">
+                      <p className="mt-1 text-xs leading-relaxed text-[#334155]">
+                        <strong className="text-[#7A5B20]">
                           {selectedPathway.label}
                         </strong>{" "}
                         · {mappedDest} · Age {ageGroup} · {nationality}. Continue
@@ -345,7 +344,7 @@ export function HeroExperience() {
                         <button
                           type="button"
                           onClick={() => setSubmitted(false)}
-                          className="text-xs font-medium text-white/80 underline-offset-4 hover:text-white hover:underline"
+                          className="cursor-pointer text-xs font-medium text-[#334155] underline-offset-4 hover:text-[#061747] hover:underline"
                         >
                           Edit selections
                         </button>
@@ -361,7 +360,7 @@ export function HeroExperience() {
                       <div
                         role="radiogroup"
                         aria-label="Target pathway"
-                        className="grid grid-cols-4 gap-1 rounded-full border border-white/22 bg-white/[0.06] p-0.5 backdrop-blur-md"
+                        className="grid grid-cols-4 gap-1 rounded-full border border-[#061747]/15 bg-white/55 p-0.5 backdrop-blur-md"
                       >
                         {PATHWAYS.map((item) => {
                           const active = pathway === item.key;
@@ -374,8 +373,8 @@ export function HeroExperience() {
                               onClick={() => setPathway(item.key)}
                               className={`relative cursor-pointer rounded-full py-1.5 text-[12.5px] font-semibold transition-colors ${
                                 active
-                                  ? "text-[#08142E]"
-                                  : "text-white/90 hover:text-white"
+                                  ? "text-white"
+                                  : "text-[#1E293B] hover:text-[#061747]"
                               }`}
                             >
                               {active && (
@@ -386,7 +385,7 @@ export function HeroExperience() {
                                     stiffness: 400,
                                     damping: 32,
                                   }}
-                                  className="absolute inset-0 rounded-full bg-gradient-to-b from-[#E8CA7A] to-[#D9B55C]"
+                                  className="absolute inset-0 rounded-full bg-[#061747]"
                                   aria-hidden="true"
                                 />
                               )}
@@ -401,14 +400,14 @@ export function HeroExperience() {
                         <div>
                           <label
                             htmlFor="quick-name"
-                            className="mb-1 block text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+                            className="mb-1 block text-[11.5px] font-semibold text-[#061747]"
                           >
                             Full name
                           </label>
                           <div className="relative">
                             <User
                               aria-hidden="true"
-                              className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#E8CA7A]"
+                              className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#8F691F]"
                             />
                             <input
                               id="quick-name"
@@ -429,14 +428,14 @@ export function HeroExperience() {
                         <div>
                           <label
                             htmlFor="quick-age"
-                            className="mb-1 block text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+                            className="mb-1 block text-[11.5px] font-semibold text-[#061747]"
                           >
                             Age group
                           </label>
                           <div className="relative">
                             <Calendar
                               aria-hidden="true"
-                              className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#E8CA7A]"
+                              className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#8F691F]"
                             />
                             <select
                               id="quick-age"
@@ -445,18 +444,14 @@ export function HeroExperience() {
                               className={`${FIELD_CLASS} appearance-none pr-7 pl-8`}
                             >
                               {AGE_CATEGORIES.map((age) => (
-                                <option
-                                  key={age}
-                                  value={age}
-                                  className="bg-[#08142E] text-white"
-                                >
+                                <option key={age} value={age}>
                                   {age}
                                 </option>
                               ))}
                             </select>
                             <ChevronDown
                               aria-hidden="true"
-                              className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/75"
+                              className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#334155]"
                             />
                           </div>
                         </div>
@@ -467,14 +462,14 @@ export function HeroExperience() {
                         <div>
                           <label
                             htmlFor="quick-nationality"
-                            className="mb-1 block text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+                            className="mb-1 block text-[11.5px] font-semibold text-[#061747]"
                           >
                             Nationality
                           </label>
                           <div className="relative">
                             <Flag
                               aria-hidden="true"
-                              className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#E8CA7A]"
+                              className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#8F691F]"
                             />
                             <select
                               id="quick-nationality"
@@ -483,18 +478,14 @@ export function HeroExperience() {
                               className={`${FIELD_CLASS} appearance-none pr-7 pl-8`}
                             >
                               {NATIONALITIES.map((nat) => (
-                                <option
-                                  key={nat}
-                                  value={nat}
-                                  className="bg-[#08142E] text-white"
-                                >
+                                <option key={nat} value={nat}>
                                   {nat}
                                 </option>
                               ))}
                             </select>
                             <ChevronDown
                               aria-hidden="true"
-                              className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/75"
+                              className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#334155]"
                             />
                           </div>
                         </div>
@@ -502,14 +493,14 @@ export function HeroExperience() {
                         <div>
                           <label
                             htmlFor="quick-destination"
-                            className="mb-1 block text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+                            className="mb-1 block text-[11.5px] font-semibold text-[#061747]"
                           >
                             Destination
                           </label>
                           <div className="relative">
                             <Globe
                               aria-hidden="true"
-                              className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#E8CA7A]"
+                              className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#8F691F]"
                             />
                             <select
                               id="quick-destination"
@@ -518,18 +509,14 @@ export function HeroExperience() {
                               className={`${FIELD_CLASS} appearance-none pr-7 pl-8`}
                             >
                               {QUICK_DESTINATIONS.map((dest) => (
-                                <option
-                                  key={dest}
-                                  value={dest}
-                                  className="bg-[#08142E] text-white"
-                                >
+                                <option key={dest} value={dest}>
                                   {dest}
                                 </option>
                               ))}
                             </select>
                             <ChevronDown
                               aria-hidden="true"
-                              className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/75"
+                              className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#334155]"
                             />
                           </div>
                         </div>
@@ -539,14 +526,14 @@ export function HeroExperience() {
                       <div>
                         <label
                           htmlFor="quick-contact"
-                          className="mb-1 block text-[11.5px] font-medium text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+                          className="mb-1 block text-[11.5px] font-semibold text-[#061747]"
                         >
                           Email or WhatsApp
                         </label>
                         <div className="relative">
                           <Mail
                             aria-hidden="true"
-                            className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#E8CA7A]"
+                            className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#8F691F]"
                           />
                           <input
                             id="quick-contact"
@@ -564,17 +551,14 @@ export function HeroExperience() {
                       </div>
 
                       {formError && (
-                        <p
-                          role="alert"
-                          className="text-xs font-medium text-amber-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
-                        >
+                        <p role="alert" className="text-xs font-medium text-red-700">
                           {formError}
                         </p>
                       )}
 
                       {/* Compact Checkbox Row */}
                       <div className="flex items-center justify-between gap-2 pt-0.5">
-                        <label className="flex cursor-pointer items-center gap-2 text-[12px] text-white/90">
+                        <label className="flex cursor-pointer items-center gap-2 text-[12px] font-medium text-[#1E293B]">
                           <input
                             type="checkbox"
                             checked={uaeResident}
@@ -584,8 +568,8 @@ export function HeroExperience() {
                           <span
                             className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                               uaeResident
-                                ? "border-[#D9B55C] bg-[#D9B55C] text-[#08142E]"
-                                : "border-white/45 bg-white/10"
+                                ? "border-[#061747] bg-[#061747] text-[#E8CA7A]"
+                                : "border-[#061747]/35 bg-white/70"
                             }`}
                           >
                             {uaeResident && (
@@ -594,7 +578,7 @@ export function HeroExperience() {
                           </span>
                           <span>UAE resident</span>
                         </label>
-                        <span className="text-[11px] text-white/75">
+                        <span className="text-[11px] font-medium text-[#334155]">
                           No visa guarantees · No ID scans
                         </span>
                       </div>
@@ -602,7 +586,7 @@ export function HeroExperience() {
                       {/* Primary Gold Gradient CTA */}
                       <button
                         type="submit"
-                        className="group inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] font-sans text-[14px] font-bold text-[#08142E] shadow-[0_10px_26px_-8px_rgba(217,181,92,0.65)] transition-all hover:brightness-105"
+                        className="group inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] font-sans text-[14px] font-bold text-[#08142E] shadow-[0_10px_24px_-8px_rgba(184,144,59,0.55)] transition-all hover:brightness-105"
                       >
                         <span>Start Free Assessment</span>
                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -615,14 +599,14 @@ export function HeroExperience() {
           </div>
         </div>
 
-        {/* Bottom Route Selector Strip */}
+        {/* Bottom Route Selector Strip — Light Frosted Glass */}
         <div
           id="route-selector"
           className="ev-container relative z-10 w-full scroll-mt-24 pt-2"
         >
-          <div className="ev-hero-glass rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5">
+          <div className="rounded-2xl border border-white/80 bg-white/72 px-4 py-3 shadow-[0_14px_34px_-18px_rgba(6,23,71,0.18)] backdrop-blur-xl sm:px-5 sm:py-3.5">
             <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-              <span className="inline-flex shrink-0 items-center gap-2 font-sans text-sm font-semibold text-[#D9B55C]">
+              <span className="inline-flex shrink-0 items-center gap-2 font-sans text-sm font-semibold text-[#7A5B20]">
                 <Compass className="h-4 w-4" aria-hidden="true" />
                 <span>What are you planning?</span>
               </span>
@@ -635,7 +619,7 @@ export function HeroExperience() {
                   <Link
                     key={choice.href}
                     href={choice.href}
-                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full border border-white/25 bg-[#08142E]/70 px-3.5 py-1.5 font-sans text-[13.5px] font-medium text-[#F8FAFC] transition-colors hover:border-[#D9B55C] hover:bg-[#D9B55C] hover:text-[#08142E]"
+                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full border border-[#061747]/15 bg-white/85 px-3.5 py-1.5 font-sans text-[13.5px] font-medium text-[#061747] transition-colors hover:border-[#061747] hover:bg-[#061747] hover:text-white"
                   >
                     <span className="hidden sm:inline">{choice.label}</span>
                     <span className="sm:hidden">{choice.short}</span>

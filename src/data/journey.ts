@@ -7,6 +7,7 @@ export interface JourneyStage {
   timeframe: string;
   description: string;
   deliverable: string;
+  videoSrc: string;
   imageBrief: ImageBrief;
 }
 
@@ -19,6 +20,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     description:
       "We assess your work background, trade or degree credentials, language profile, and target EU corridor—recommending either direct employer tie-up roles or skilled visa pathways.",
     deliverable: "Written pathway & country recommendation",
+    videoSrc: "/media/journey/01-profile-discovery.mp4",
     imageBrief: {
       slot: "How It Works 01 — Profile & Eligibility",
       description:
@@ -39,6 +41,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     description:
       "For employer-backed routes, we align your profile with verified European employer partners, coordinate signed employment contracts, and prepare the labour-authority permit submission.",
     deliverable: "Employer-backed work permit submission dossier",
+    videoSrc: "/media/journey/02-strategic-assessment.mp4",
     imageBrief: {
       slot: "How It Works 02 — Work Permit Preparation",
       description:
@@ -59,6 +62,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     description:
       "We manage translations, police clearances, attestations, travel medical insurance, and official embassy or visa-centre appointment scheduling—briefing you clearly ahead of submission.",
     deliverable: "Complete embassy dossier & submission briefing",
+    videoSrc: "/media/journey/04-application-excellence.mp4",
     imageBrief: {
       slot: "How It Works 03 — Consular Preparation",
       description:
@@ -79,6 +83,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     description:
       "Once your national D-visa or permit is issued, we guide travel readiness, municipal registration, residence card biometrics, and initial arrival formalities in your destination country.",
     deliverable: "Travel-ready checklist & arrival registration plan",
+    videoSrc: "/media/journey/05-approval-relocation.mp4",
     imageBrief: {
       slot: "How It Works 04 — Arrival in Europe",
       description:

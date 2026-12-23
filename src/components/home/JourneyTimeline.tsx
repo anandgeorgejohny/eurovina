@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { JOURNEY_STAGES } from "@/data/journey";
-import { VisualFrame } from "@/components/VisualFrame";
+import { assetPath } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -17,7 +17,7 @@ export function JourneyTimeline() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   function selectStage(idx: number) {
-    manualOverrideUntil.current = Date.now() + 1800;
+    manualOverrideUntil.current = Date.now() + 2400;
     setActiveIndex(idx);
   }
 
@@ -59,7 +59,7 @@ export function JourneyTimeline() {
       <div className="ev-container">
         <div className="flex flex-col justify-between gap-6 border-b border-soft-silver pb-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.2em] text-[#7A5B20] uppercase">
+            <span className="inline-flex items-center gap-3 text-[12px] font-semibold tracking-[0.16em] text-[#7A5B20] uppercase">
               <span className="h-px w-6 bg-champagne-gold" aria-hidden="true" />
               How It Works
             </span>
@@ -95,7 +95,7 @@ export function JourneyTimeline() {
                     type="button"
                     onClick={() => selectStage(idx)}
                     className={cn(
-                      "group relative block w-full text-left transition-opacity duration-300",
+                      "group relative block w-full cursor-pointer text-left transition-opacity duration-300",
                       isActive ? "opacity-100" : "opacity-65 hover:opacity-90"
                     )}
                   >
@@ -137,13 +137,54 @@ export function JourneyTimeline() {
             </div>
           </div>
 
-          {/* Right: Sticky Visual Plate */}
+          {/* Right: Sticky Stage Video Plate */}
           <div className="lg:sticky lg:top-28">
-            <VisualFrame
-              brief={activeStage.imageBrief}
-              aspectClassName="aspect-[16/10]"
-              className="shadow-[0_28px_64px_-38px_rgba(6,23,71,0.2)] transition-all duration-500"
-            />
+            <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-soft-silver bg-ivory shadow-[0_28px_64px_-38px_rgba(6,23,71,0.22)]">
+              <video
+                key={activeStage.videoSrc}
+                src={assetPath(activeStage.videoSrc)}
+                poster={
+                  activeStage.imageBrief.imageSrc
+                    ? assetPath(activeStage.imageBrief.imageSrc)
+                    : undefined
+                }
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={`${activeStage.title} — stage ${activeStage.step} overview video`}
+                className="h-full w-full object-cover object-center transition-opacity duration-500"
+              />
+              {/* Subtle editorial corner accents */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight-navy/35 via-transparent to-transparent"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-3.5 left-3.5 h-3.5 w-3.5 border-t border-l border-white/80"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-3.5 right-3.5 h-3.5 w-3.5 border-t border-r border-white/80"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-3.5 left-3.5 h-3.5 w-3.5 border-b border-l border-white/80"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-3.5 bottom-3.5 h-3.5 w-3.5 border-r border-b border-white/80"
+              />
+              <div className="pointer-events-none absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-midnight-navy/65 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D9B55C]" />
+                <span>
+                  Stage {activeStage.step} · {activeStage.title}
+                </span>
+              </div>
+            </div>
+
             <div className="mt-4 flex items-center justify-between border-t border-soft-silver pt-4 text-xs text-slate-grey">
               <span>
                 Step {activeStage.step} of 04 — {activeStage.title}
@@ -156,7 +197,7 @@ export function JourneyTimeline() {
                     aria-label={`Select step ${stage.step}: ${stage.title}`}
                     onClick={() => selectStage(idx)}
                     className={cn(
-                      "h-1.5 rounded-full transition-all duration-300",
+                      "h-1.5 cursor-pointer rounded-full transition-all duration-300",
                       idx === activeIndex
                         ? "w-7 bg-champagne-gold"
                         : "w-2 bg-soft-silver hover:bg-champagne-gold/50"

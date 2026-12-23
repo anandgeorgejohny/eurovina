@@ -17,9 +17,9 @@ const SCHENGEN_HERO_BRIEF: ImageBrief = {
     "Professionals and visitors strolling along a sunlit classical European boulevard.",
   lighting: "Warm golden morning light across pale European limestone",
   aspect: "16:10 widescreen",
-  filename: "/public/images/generated/schengen-europe.webp",
-  imageSrc: "/images/generated/schengen-europe.webp",
-  imageAlt: "Travellers walking along a sunlit classical European boulevard",
+  filename: "/public/images/imported/italy.jpg",
+  imageSrc: "/images/imported/italy.jpg",
+  imageAlt: "Rome Colosseum at golden sunset representing Schengen European travel",
   tone: "ivory",
 };
 

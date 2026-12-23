@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/employment-visa-assistance",
     "/services/other-visa-consultation",
     "/about",
+    "/track-status",
     "/contact",
     "/privacy-policy",
     "/terms-conditions",

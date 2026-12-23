@@ -66,8 +66,18 @@ export function Footer() {
                 : "border-white/15 bg-[#091633]/70 shadow-[0_32px_90px_-28px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.16)]"
             )}
           >
+            {/* Background Refractive Watermark Wordmark (behind content with balanced opacity) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-center overflow-hidden"
+            >
+              <span className="ev-wordmark-glass font-sans text-[clamp(5.2rem,20vw,17rem)] font-extrabold leading-none tracking-[-0.045em] opacity-[0.22]">
+                Eurovian
+              </span>
+            </div>
+
             {/* Signature Undulating SVG Wave Crest Along Top Edge */}
-            <div className="pointer-events-none relative w-full overflow-hidden" aria-hidden="true">
+            <div className="pointer-events-none relative z-10 w-full overflow-hidden" aria-hidden="true">
               <svg
                 viewBox="0 0 1440 54"
                 preserveAspectRatio="none"
@@ -93,7 +103,7 @@ export function Footer() {
               </svg>
             </div>
 
-            <div className="px-6 pt-4 pb-6 sm:px-10 sm:pt-6 lg:px-12">
+            <div className="relative z-10 px-6 pt-4 pb-8 sm:px-10 sm:pt-6 sm:pb-10 lg:px-12">
               {/* Upper Row: Asymmetric 2-Column Layout */}
               <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-12">
                 {/* Left Column: Brand & Route Updates Pill */}
@@ -202,6 +212,7 @@ export function Footer() {
                           { label: "Services", href: "/services" },
                           { label: "Schengen Visas", href: "/services/schengen-visa" },
                           { label: "Destinations", href: "/destinations" },
+                          { label: "Track Status", href: "/track-status" },
                           { label: "About Us", href: "/about" },
                           { label: "Contact", href: "/contact" },
                         ].map((item) => (
@@ -409,20 +420,6 @@ export function Footer() {
                 </p>
               </motion.div>
             </div>
-
-            {/* Giant Refractive Bottom Glass Wordmark */}
-            <motion.div
-              initial={{ y: 24, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.8, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              aria-hidden="true"
-              className="pointer-events-none relative -mb-[0.18em] flex select-none justify-center overflow-hidden pt-4"
-            >
-              <span className="ev-wordmark-glass font-sans text-[clamp(4.4rem,16vw,13.5rem)] font-extrabold leading-[0.82] tracking-[-0.045em]">
-                Eurovian
-              </span>
-            </motion.div>
           </motion.div>
         </div>
       </footer>
