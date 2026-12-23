@@ -143,7 +143,9 @@ export function VacancyTransitionTiles() {
               Verified EU Employers
             </span>
             <h2 className="mt-4 font-sans text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.08] text-royal-navy">
-              Current Unskilled Vacancies &amp; Employer Tie-Ups
+              Current Unskilled Vacancies
+              <br />
+              and Employer Tie-Ups
             </h2>
           </div>
 

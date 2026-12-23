@@ -80,28 +80,28 @@ const QUICK_DESTINATIONS = [
 
 const ROUTE_CHOICES = [
   {
-    label: "Work in an operational role",
-    short: "Operational work",
+    label: "Operational Work",
+    short: "Work",
     href: "/services/unskilled-work-permits",
   },
   {
-    label: "Use my professional qualifications",
-    short: "Skilled route",
+    label: "Skilled Route",
+    short: "Skilled",
     href: "/services/skilled-worker-programs",
   },
   {
     label: "Visit Europe",
-    short: "Visit Europe",
+    short: "Visit",
     href: "/services/schengen-visa",
   },
   {
     label: "Study in Europe",
-    short: "Study in Europe",
+    short: "Study",
     href: "/services/student-visas-and-admissions",
   },
   {
-    label: "Track my application",
-    short: "Track status",
+    label: "Track Application",
+    short: "Track",
     href: "/track-status",
   },
 ];
@@ -220,9 +220,9 @@ export function HeroExperience() {
 
         {/* Main Hero Grid — tight top spacing directly below floating navbar */}
         <div className="ev-container relative z-10 w-full py-4 sm:py-6">
-          <div className="grid w-full items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+          <div className="grid w-full items-center gap-6 lg:grid-cols-[1.28fr_0.72fr] lg:gap-8">
             {/* Left Column — High-Contrast Navy Copy on Light White Shade */}
-            <div className="max-w-2xl">
+            <div className="max-w-[46rem]">
               <motion.p
                 initial={{ y: 12, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -246,7 +246,7 @@ export function HeroExperience() {
                 initial={{ y: 16, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.55, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-4 max-w-[38rem] rounded-2xl bg-white/45 p-3 font-body text-[16px] leading-[1.68] font-medium text-[#0B1528] backdrop-blur-[2px] sm:bg-transparent sm:p-0 sm:text-[17.5px] sm:backdrop-blur-none sm:drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)]"
+                className="mt-4 max-w-[44rem] rounded-2xl bg-white/45 p-3 font-body text-[16px] leading-[1.68] font-medium text-[#0B1528] backdrop-blur-[2px] sm:bg-transparent sm:p-0 sm:text-[17.5px] sm:backdrop-blur-none sm:drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)]"
               >
                 Explore international opportunities through employer-sponsored
                 employment, skilled-worker immigration pathways, Schengen
@@ -644,31 +644,31 @@ export function HeroExperience() {
           </motion.div>
         </div>
 
-        {/* Bottom Route Selector Strip — Light Frosted Glass */}
+        {/* Bottom Route Selector Strip — Single Line Across Resolutions */}
         <div
           id="route-selector"
           className="ev-container relative z-10 w-full scroll-mt-24 pt-2"
         >
-          <div className="rounded-2xl border border-white/80 bg-white/72 px-4 py-3 shadow-[0_14px_34px_-18px_rgba(6,23,71,0.18)] backdrop-blur-xl sm:px-5 sm:py-3.5">
-            <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-              <span className="inline-flex shrink-0 items-center gap-2 font-sans text-sm font-semibold text-[#7A5B20]">
+          <div className="rounded-2xl border border-white/80 bg-white/75 px-4 py-3 shadow-[0_14px_34px_-18px_rgba(6,23,71,0.18)] backdrop-blur-xl sm:px-5">
+            <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
+              <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-sans text-sm font-semibold text-[#5C3F0B]">
                 <Compass className="h-4 w-4" aria-hidden="true" />
                 <span>What are you planning?</span>
               </span>
 
               <nav
                 aria-label="Choose your migration pathway"
-                className="flex flex-wrap gap-2"
+                className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 lg:justify-end lg:overflow-visible lg:pb-0"
               >
                 {ROUTE_CHOICES.map((choice) => (
                   <Link
                     key={choice.href}
                     href={choice.href}
-                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full border border-[#061747]/15 bg-white/85 px-3.5 py-1.5 font-sans text-[13.5px] font-medium text-[#061747] transition-colors hover:border-[#061747] hover:bg-[#061747] hover:text-white"
+                    className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#061747]/15 bg-white/90 px-3.5 py-1.5 font-sans text-[13px] font-semibold text-[#061747] transition-colors hover:border-[#061747] hover:bg-[#061747] hover:text-white xl:px-4 xl:text-[13.5px]"
                   >
                     <span className="hidden sm:inline">{choice.label}</span>
                     <span className="sm:hidden">{choice.short}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 opacity-80" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-80" />
                   </Link>
                 ))}
               </nav>
