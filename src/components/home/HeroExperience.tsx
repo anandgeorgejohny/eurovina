@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MotionConfig, motion } from "framer-motion";
 import {
@@ -109,9 +109,37 @@ const ROUTE_CHOICES = [
 const FIELD_CLASS =
   "h-9.5 w-full rounded-xl border border-[#061747]/15 bg-white/70 text-[13.5px] font-medium text-[#061747] placeholder:text-[#475569]/75 backdrop-blur-md outline-none transition-colors focus:border-[#B8903B] focus:bg-white/95";
 
+const HERO_SLIDES = [
+  {
+    src: "/images/hero/hero-south-asian-bg.png",
+    alt: "South Asian professionals walking along a sunlit European corporate boulevard",
+    position: "object-[58%_25%]",
+  },
+  {
+    src: "/images/hero/hero-bg-europe.png",
+    alt: "Professionals walking across a sunlit classical European financial plaza",
+    position: "object-[60%_30%]",
+  },
+] as const;
+
 export function HeroExperience() {
   const cardRef = useRef<HTMLDivElement>(null);
   const [spotlight, setSpotlight] = useState({ x: 50, y: 28, active: false });
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  // Smooth dissolving transition between the two hero background images
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   // Quick Assessment state
   const [pathway, setPathway] = useState<PathwayKey>("skilled");
@@ -163,21 +191,30 @@ export function HeroExperience() {
   return (
     <MotionConfig reducedMotion="user">
       <section className="relative flex flex-col justify-between overflow-hidden bg-[#F8F9FC] pt-22 pb-8 sm:pt-24 sm:pb-10">
-        {/* Full-bleed background photograph with light / white editorial shade */}
-        <div className="pointer-events-none absolute inset-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={assetPath("/images/generated/hero-south-asian-bg.webp")}
-            alt="South Asian professionals walking along a sunlit European boulevard"
-            className="h-full w-full object-cover object-[72%_25%]"
+        {/* Dissolving Dual-Image Hero Background with Light Transparent White Shade */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = idx === activeSlide;
+            return (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                key={slide.src}
+                src={assetPath(slide.src)}
+                alt={slide.alt}
+                className={`absolute inset-0 h-full w-full object-cover ${slide.position} transition-all duration-[1800ms] ease-in-out ${
+                  isActive ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
+                }`}
+              />
+            );
+          })}
+          {/* Lighter, more transparent white shade so both European scenes clearly show through */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-white/76 via-white/44 to-white/10"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/82 to-white/38"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-white/88 via-white/10 to-white/52"
+            className="absolute inset-0 bg-gradient-to-t from-white/55 via-transparent to-white/24"
           />
         </div>
 
@@ -190,7 +227,7 @@ export function HeroExperience() {
                 initial={{ y: 12, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-flex items-center gap-2.5 text-[13px] font-semibold tracking-[0.12em] text-[#7A5B20] uppercase"
+                className="inline-flex items-center gap-2.5 rounded-full bg-white/60 px-3 py-1 text-[13px] font-semibold tracking-[0.12em] text-[#5C3F0B] uppercase backdrop-blur-sm"
               >
                 <span aria-hidden="true" className="h-px w-6 bg-[#B8903B]" />
                 <span>European Migration Guidance · For UAE Residents</span>
@@ -200,7 +237,7 @@ export function HeroExperience() {
                 initial={{ y: 16, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-4 font-sans text-[clamp(2.2rem,4.3vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#061747]"
+                className="mt-4 font-sans text-[clamp(2.2rem,4.3vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#061747] drop-shadow-[0_1px_12px_rgba(255,255,255,0.85)]"
               >
                 A clearer route to work, study or travel in Europe.
               </motion.h1>
@@ -209,7 +246,7 @@ export function HeroExperience() {
                 initial={{ y: 16, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.55, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-4 max-w-[38rem] font-body text-[16px] leading-[1.68] text-[#1E293B] sm:text-[17.5px]"
+                className="mt-4 max-w-[38rem] rounded-2xl bg-white/45 p-3 font-body text-[16px] leading-[1.68] font-medium text-[#0B1528] backdrop-blur-[2px] sm:bg-transparent sm:p-0 sm:text-[17.5px] sm:backdrop-blur-none sm:drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)]"
               >
                 Explore employer-backed roles, skilled-worker pathways, Schengen
                 visits and European study options. Eurovian helps you understand
@@ -243,7 +280,7 @@ export function HeroExperience() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.36 }}
-                className="mt-5 text-[13.5px] font-medium leading-relaxed text-[#334155]"
+                className="mt-5 text-[13.5px] font-semibold leading-relaxed text-[#0F172A] drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)]"
               >
                 Independent private consultancy · Clear scope before engagement ·
                 No visa guarantees
@@ -276,7 +313,7 @@ export function HeroExperience() {
                 onPointerLeave={() =>
                   setSpotlight((s) => ({ ...s, active: false }))
                 }
-                className="relative z-10 overflow-hidden border border-white/80 bg-[linear-gradient(135deg,rgba(255,255,255,0.68)_0%,rgba(248,249,252,0.46)_52%,rgba(217,181,92,0.12)_100%)] p-5 shadow-[0_24px_60px_-22px_rgba(6,23,71,0.24),inset_0_1px_2px_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(184,144,59,0.25)] backdrop-blur-xl backdrop-saturate-150"
+                className="relative z-10 overflow-hidden border border-white/80 bg-[linear-gradient(135deg,rgba(255,255,255,0.58)_0%,rgba(248,249,252,0.36)_52%,rgba(217,181,92,0.1)_100%)] p-5 shadow-[0_24px_60px_-22px_rgba(6,23,71,0.22),inset_0_1px_2px_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(184,144,59,0.25)] backdrop-blur-xl backdrop-saturate-150"
                 style={{
                   clipPath:
                     "polygon(22px 0%, 100% 0%, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0% 100%, 0% 22px)",

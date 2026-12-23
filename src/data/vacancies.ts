@@ -155,8 +155,8 @@ export const VACANCY_TILES: VacancyTile[] = [
     experience: "Entry level",
     benefits: ["Visa Sponsored", "Accommodation", "Shift Allowances"],
     badge: "Direct Tie-Up",
-    imageSrc: "/images/generated/job-manufacturing.webp",
-    imageAlt: "European manufacturing technician operating precision industrial assembly equipment",
+    imageSrc: "/images/imported/download-extra.jpg",
+    imageAlt: "Industrial production and assembly operators inside a modern European factory",
     permitProcess: "Employment Residence Permit + D-Visa",
     scopeSummary:
       "Production line assembly, inspection, and machine tending positions with Central European light-manufacturing employers.",

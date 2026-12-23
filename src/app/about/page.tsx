@@ -18,9 +18,9 @@ const ABOUT_HERO_BRIEF: ImageBrief = {
     "South Asian and European professionals collaborating over project plans in a sunlit studio.",
   lighting: "Soft morning window light",
   aspect: "16:9 widescreen",
-  filename: "/public/images/generated/sa-skilled-engineers.webp",
-  imageSrc: "/images/generated/sa-skilled-engineers.webp",
-  imageAlt: "South Asian and European specialists collaborating in a sunlit studio",
+  filename: "/public/images/imported/ai-illustration.jpg",
+  imageSrc: "/images/imported/ai-illustration.jpg",
+  imageAlt: "Professionals walking together toward a sunlit European Union flag",
   tone: "ivory",
 };
 
