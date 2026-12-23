@@ -230,7 +230,7 @@ export function HeroExperience() {
                 className="inline-flex items-center gap-2.5 rounded-full bg-white/60 px-3 py-1 text-[13px] font-semibold tracking-[0.12em] text-[#5C3F0B] uppercase backdrop-blur-sm"
               >
                 <span aria-hidden="true" className="h-px w-6 bg-[#B8903B]" />
-                <span>European Migration Guidance · For UAE Residents</span>
+                <span>Eurovian Migration · Your Gateway to European Opportunities</span>
               </motion.p>
 
               <motion.h1
@@ -239,7 +239,7 @@ export function HeroExperience() {
                 transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-4 font-sans text-[clamp(2.2rem,4.3vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#061747] drop-shadow-[0_1px_12px_rgba(255,255,255,0.85)]"
               >
-                A clearer route to work, study or travel in Europe.
+                A Clearer Pathway to Work, Study and Travel in Europe
               </motion.h1>
 
               <motion.p
@@ -248,10 +248,14 @@ export function HeroExperience() {
                 transition={{ duration: 0.55, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-4 max-w-[38rem] rounded-2xl bg-white/45 p-3 font-body text-[16px] leading-[1.68] font-medium text-[#0B1528] backdrop-blur-[2px] sm:bg-transparent sm:p-0 sm:text-[17.5px] sm:backdrop-blur-none sm:drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)]"
               >
-                Explore employer-backed roles, skilled-worker pathways, Schengen
-                visits and European study options. Eurovian helps you understand
-                the route, prepare your documents and plan the next steps—without
-                promising decisions made by official authorities.
+                Explore international opportunities through employer-sponsored
+                employment, skilled-worker immigration pathways, Schengen
+                visitor visas and European education programmes. At{" "}
+                <strong className="font-semibold text-[#061747]">
+                  Eurovian Migration
+                </strong>
+                , we help you identify suitable pathways, prepare documentation
+                and navigate the application process with confidence.
               </motion.p>
 
               <motion.div
@@ -264,14 +268,14 @@ export function HeroExperience() {
                   href="#route-selector"
                   className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#B8903B]/70 bg-gradient-to-b from-[#E8CA7A] via-[#D9B55C] to-[#C49A3E] px-6 py-3 font-sans text-[15px] font-bold text-[#08142E] shadow-[0_14px_30px_-12px_rgba(184,144,59,0.5)] transition-all hover:brightness-105"
                 >
-                  <span>Find my pathway</span>
+                  <span>Find My Pathway</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
                 </a>
                 <Link
                   href="/services/unskilled-work-permits"
                   className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#061747]/25 bg-white/80 px-6 py-3 font-sans text-[15px] font-semibold text-[#061747] backdrop-blur-md transition-colors hover:border-[#B8903B] hover:bg-white"
                 >
-                  <span>Explore work-permit routes</span>
+                  <span>Explore Work Permit Options</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
                 </Link>
               </motion.div>
@@ -282,8 +286,8 @@ export function HeroExperience() {
                 transition={{ duration: 0.5, delay: 0.36 }}
                 className="mt-5 text-[13.5px] font-semibold leading-relaxed text-[#0F172A] drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)]"
               >
-                Independent private consultancy · Clear scope before engagement ·
-                No visa guarantees
+                Independent Immigration Consultancy · Clear consultation scope ·
+                No guaranteed visa approvals
               </motion.p>
             </div>
 

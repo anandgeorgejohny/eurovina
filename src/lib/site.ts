@@ -7,18 +7,20 @@
  */
 export const SITE = {
   name: "Eurovian Migration",
-  tagline: "The Art of Going Beyond",
+  tagline: "Your Gateway to European Opportunities",
   description:
-    "Direct employer-tied European work permits across ten focus countries, skilled worker & EU Blue Card programmes, Schengen visas, and university admissions guidance from the UAE.",
+    "Explore international opportunities through employer-sponsored employment, skilled-worker immigration pathways, Schengen visitor visas and European education programmes.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "https://eurovianmigration.com"),
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
-    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "",
-    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || "",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "info@eurovian.ae",
+    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "+971 56 937 8497",
+    whatsapp:
+      process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ||
+      "971569378497",
     address: process.env.NEXT_PUBLIC_OFFICE_ADDRESS?.trim() || "",
     hours: process.env.NEXT_PUBLIC_OFFICE_HOURS?.trim() || "",
   },

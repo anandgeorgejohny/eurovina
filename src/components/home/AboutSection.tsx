@@ -26,27 +26,45 @@ export function AboutSection() {
           <VisualFrame brief={ABOUT_BRIEF} aspectClassName="aspect-[5/6]" />
 
           <div className="max-w-xl">
-            <span className="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.2em] text-[#7A5B20] uppercase">
+            <span className="inline-flex items-center gap-3 text-[12px] font-semibold tracking-[0.16em] text-[#5C3F0B] uppercase">
               <span className="h-px w-6 bg-champagne-gold" aria-hidden="true" />
-              About Us
+              Our Approach
             </span>
 
             <h2 className="mt-4 font-sans text-[clamp(1.85rem,3vw,2.75rem)] font-bold leading-[1.08] text-royal-navy">
-              Grounded in honest European counsel.
+              Independent Immigration Consultancy
             </h2>
 
-            <p className="mt-6 text-[16px] leading-[1.75] text-slate-grey">
-              Eurovian Migration focuses exclusively on European work permit,
-              residence, and visa pathways for residents of the United Arab
-              Emirates. Rather than chasing volume across dozens of unrelated
-              destinations, we concentrate on careful case preparation and
-              straightforward communication.
+            <p className="mt-5 text-[16px] leading-[1.75] text-slate-grey">
+              We believe in transparency, professional guidance and informed
+              decision-making. Whether you are planning to build your career,
+              pursue higher education or explore Europe, our team helps you
+              understand your options and take informed steps towards your goals.
             </p>
 
-            <p className="mt-4 text-[15.5px] leading-[1.75] text-slate-grey">
-              We operate as an independent private consultancy—never presenting
-              ourselves as a government body and never promising outcomes that
-              only embassies and immigration authorities can decide.
+            <ul className="mt-6 space-y-2.5 text-[15px] text-charcoal-navy">
+              {[
+                "Clear consultation scope and service terms.",
+                "Transparent guidance on eligibility and documentation.",
+                "Structured application preparation and support.",
+                "Realistic expectations and honest communication.",
+                "No guaranteed visa approvals or promises of decisions made by government authorities.",
+              ].map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-champagne-gold"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-6 font-serif text-lg italic text-royal-navy">
+              Your journey to Europe starts with the right guidance.
+            </p>
+            <p className="mt-1 text-sm font-semibold text-[#5C3F0B]">
+              Eurovian Migration – Guiding Your Next Move.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-6 border-t border-soft-silver pt-7">

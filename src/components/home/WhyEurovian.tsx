@@ -6,18 +6,19 @@ export function WhyEurovian() {
       <div className="ev-container">
         <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:items-end">
           <div>
-            <span className="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.2em] text-[#7A5B20] uppercase">
+            <span className="inline-flex items-center gap-3 text-[12px] font-semibold tracking-[0.16em] text-[#5C3F0B] uppercase">
               <span className="h-px w-6 bg-champagne-gold" aria-hidden="true" />
-              Why Eurovian
+              Find Your Pathway
             </span>
             <h2 className="mt-4 font-sans text-[clamp(2rem,3.4vw,2.9rem)] font-bold leading-[1.08] text-royal-navy">
-              Built on restraint, not sales claims.
+              Not sure which route is right for you?
             </h2>
           </div>
 
-          <p className="max-w-xl font-serif text-[clamp(1.35rem,2.3vw,1.85rem)] italic leading-[1.42] text-royal-navy/88">
-            “Confidence in migration comes from thorough preparation, genuine
-            pathways, and knowing clearly what sits within your control.”
+          <p className="max-w-xl font-serif text-[clamp(1.25rem,2.1vw,1.65rem)] italic leading-[1.45] text-royal-navy">
+            “Our initial assessment helps you understand your profile, explore
+            potential opportunities and identify the most suitable immigration
+            pathway based on your individual circumstances.”
           </p>
         </div>
 
