@@ -103,10 +103,9 @@ export function JourneyTimeline() {
       <section
         ref={sectionRef}
         id="journey"
-        className="scroll-mt-24 bg-white py-16 sm:py-24 lg:min-h-[165vh] lg:py-0"
+        className="scroll-mt-0 bg-white py-14 sm:py-16 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-[84px] lg:pb-6"
       >
-        <div className="lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-20">
-          <div className="ev-container">
+        <div className="ev-container w-full">
             {/* Heading */}
             <div className="flex flex-col justify-between gap-4 border-b border-soft-silver pb-7 lg:flex-row lg:items-end">
               <div className="max-w-2xl">
@@ -275,7 +274,6 @@ export function JourneyTimeline() {
                 </div>
               </div>
             </div>
-          </div>
         </div>
       </section>
     </MotionConfig>

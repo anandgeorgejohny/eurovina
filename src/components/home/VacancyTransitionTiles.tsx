@@ -136,7 +136,7 @@ export function VacancyTransitionTiles() {
 
         <div className="ev-container relative z-10">
           {/* Heading */}
-          <div className="flex flex-col justify-between gap-6 border-b border-[#6482A8]/20 pb-8 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#6482A8]/20 pb-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-3 text-[12px] font-semibold tracking-[0.16em] text-[#5C3F0B] uppercase">
                 <span className="h-px w-6 bg-champagne-gold" aria-hidden="true" />
@@ -323,7 +323,7 @@ export function VacancyTransitionTiles() {
                           className="group flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-[#DCE5F0] bg-white shadow-[0_14px_34px_-18px_rgba(6,23,71,0.16)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#B8903B]/55 hover:shadow-[0_24px_48px_-22px_rgba(6,23,71,0.24)]"
                         >
                           {/* Photo Header with Floating Location Pill & Curved Gold/Navy Swoosh Wave */}
-                          <div className="relative h-[196px] w-full overflow-hidden bg-[#E5ECF4]">
+                          <div className="relative h-[148px] w-full overflow-hidden bg-[#E5ECF4]">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={assetPath(tile.imageSrc)}
@@ -510,13 +510,13 @@ export function VacancyTransitionTiles() {
           )}
 
           {/* Note + CTA */}
-          <p className="mt-7 text-center text-xs text-slate-grey">
+          <p className="mt-3 text-center text-xs text-slate-grey">
             Role profiles above are representative sample examples across our 10
             employer-backed corridors. Exact employer details, pay basis, hours,
             housing, and availability are confirmed in writing for each active
             opening.
           </p>
-          <div className="mt-5 text-center">
+          <div className="mt-3 text-center">
             <Link
               href="/contact?service=Unskilled+Work+Permits+(Employer+Tie-Ups)#consultation-form"
               className="ev-btn-gold min-h-[46px] px-7 py-3 text-sm shadow-[0_14px_30px_-14px_rgba(201,164,92,0.55)]"

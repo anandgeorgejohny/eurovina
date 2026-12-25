@@ -9,7 +9,7 @@ export function ConsultationSection() {
     >
       <div aria-hidden="true" className="ev-grid-wash pointer-events-none absolute inset-0 opacity-60" />
       <div className="ev-container relative z-10">
-        <div className="ev-glass-card grid gap-12 rounded-3xl p-7 hover:translate-y-0 sm:p-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16 lg:p-16">
+        <div className="ev-glass-card grid gap-8 rounded-3xl p-6 hover:translate-y-0 sm:p-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-12 lg:p-10">
           <div className="flex flex-col justify-between">
             <div>
               <span className="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.2em] text-[#7A5B20] uppercase">
