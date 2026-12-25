@@ -68,14 +68,17 @@ export function FullPageScroll() {
       const step = (now: number) => {
         const elapsed = now - startTime;
         const progress = Math.min(elapsed / duration, 1);
-        window.scrollTo(0, startY + diff * easeOutCubic(progress));
+        window.scrollTo({
+          top: startY + diff * easeOutCubic(progress),
+          behavior: "instant" as ScrollBehavior,
+        });
         if (progress < 1) {
           rafId = requestAnimationFrame(step);
         } else {
-          // Small cooldown so trackpad inertia doesn't double-skip
+          // Cooldown so trackpad inertia does not glitch or double-skip
           window.setTimeout(() => {
             isAnimating = false;
-          }, 180);
+          }, 260);
         }
       };
 
