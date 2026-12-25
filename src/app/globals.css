@@ -499,6 +499,20 @@ details > summary::-webkit-details-marker {
   transform: translateX(120%);
 }
 
+/* Full-section smooth scrolling offset for fixed 70px navbar */
+[data-scroll-section] {
+  scroll-margin-top: 70px;
+}
+
+@media (min-width: 1024px) {
+  .ev-section-frame > section {
+    min-height: calc(100svh - 70px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
 /* Reduced motion compliance */
 @media (prefers-reduced-motion: reduce) {
   html {
